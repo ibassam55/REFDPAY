@@ -1,0 +1,255 @@
+import { useState, useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
+import { useParams, useNavigate } from 'react-router-dom';
+import { getRafd, contributeToRafd, getRafdContributors, closeRafd } from '@/api';
+import { toast } from 'sonner';
+import { QRCodeSVG } from 'qrcode.react';
+
+function RafdDetails({ user }) {
+  const { t } = useTranslation();
+  const { id } = useParams();
+  const navigate = useNavigate();
+  const [rafd, setRafd] = useState(null);
+  const [contributors, setContributors] = useState([]);
+  const [showContribute, setShowContribute] = useState(false);
+  const [contributeAmount, setContributeAmount] = useState('');
+  const [anonymous, setAnonymous] = useState(false);
+  const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    loadData();
+  }, [id]);
+
+  const loadData = async () => {
+    try {
+      const [rafdRes, contributorsRes] = await Promise.all([
+        getRafd(id),
+        getRafdContributors(id)
+      ]);
+      setRafd(rafdRes.data);
+      setContributors(contributorsRes.data);
+    } catch (error) {
+      toast.error('Failed to load rafd');
+    }
+  };
+
+  const handleContribute = async () => {
+    if (!contributeAmount || parseFloat(contributeAmount) <= 0) {
+      toast.error(t('enter_amount'));
+      return;
+    }
+
+    setLoading(true);
+    try {
+      await contributeToRafd(id, parseFloat(contributeAmount), anonymous);
+      toast.success(t('contribution_successful'));
+      setShowContribute(false);
+      setContributeAmount('');
+      setAnonymous(false);
+      loadData();
+    } catch (error) {
+      if (error.response?.status === 400) {
+        toast.error(t('insufficient_balance'));
+      } else {
+        toast.error(t('error'));
+      }
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleClose = async () => {
+    if (!window.confirm('هل أنت متأكد من إغلاق الرفدة؟')) return;
+
+    setLoading(true);
+    try {
+      await closeRafd(id);
+      toast.success(t('rafd_closed'));
+      navigate('/');
+    } catch (error) {
+      toast.error(t('error'));
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  if (!rafd) {
+    return (
+      <div className="min-h-screen flex items-center justify-center">
+        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-emerald-600"></div>
+      </div>
+    );
+  }
+
+  const progress = (rafd.current_amount / rafd.target_amount) * 100;
+  const isOwner = rafd.creator_id === user.id;
+
+  return (
+    <div className="min-h-screen p-6 pb-20">
+      <div className="max-w-2xl mx-auto">
+        <button
+          onClick={() => navigate('/my-rafds')}
+          className="text-emerald-600 mb-6 flex items-center gap-2 hover:text-emerald-700"
+        >
+          <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
+          </svg>
+          {t('back')}
+        </button>
+
+        {/* Rafd Card */}
+        <div className="bg-white rounded-2xl shadow-xl p-8 mb-6">
+          <div className="flex items-start justify-between mb-6">
+            <div>
+              <h1 className="text-3xl font-bold text-gray-800 mb-2" data-testid="rafd-name">{rafd.name}</h1>
+              <p className="text-gray-600">{rafd.purpose}</p>
+              <p className="text-sm text-gray-500 mt-2">منشئ بواسطة: {rafd.creator_name}</p>
+            </div>
+            <span className={`px-4 py-2 rounded-full text-sm font-semibold ${
+              rafd.status === 'active' ? 'bg-green-100 text-green-700' :
+              rafd.status === 'completed' ? 'bg-blue-100 text-blue-700' :
+              'bg-gray-100 text-gray-700'
+            }`} data-testid="rafd-status">
+              {t(rafd.status)}
+            </span>
+          </div>
+
+          {/* Progress */}
+          <div className="mb-6">
+            <div className="flex justify-between mb-2">
+              <span className="text-sm font-medium text-gray-700">{t('progress')}</span>
+              <span className="text-sm font-medium text-gray-700">{progress.toFixed(1)}%</span>
+            </div>
+            <div className="w-full bg-gray-200 rounded-full h-4 overflow-hidden">
+              <div
+                className="bg-gradient-to-r from-emerald-500 to-teal-500 h-4 rounded-full transition-all duration-500"
+                style={{ width: `${Math.min(progress, 100)}%` }}
+                data-testid="progress-bar"
+              ></div>
+            </div>
+            <div className="flex justify-between mt-2">
+              <span className="text-2xl font-bold text-emerald-600" data-testid="current-amount">{rafd.current_amount.toFixed(2)} {t('sar')}</span>
+              <span className="text-lg text-gray-600" data-testid="target-amount">{rafd.target_amount.toFixed(2)} {t('sar')}</span>
+            </div>
+          </div>
+
+          {/* Actions */}
+          <div className="flex gap-3">
+            {!isOwner && rafd.status === 'active' && (
+              <button
+                onClick={() => setShowContribute(true)}
+                className="flex-1 bg-emerald-600 text-white py-3 rounded-xl font-semibold hover:bg-emerald-700 transition"
+                data-testid="contribute-button"
+              >
+                {t('contribute')}
+              </button>
+            )}
+            {isOwner && rafd.status !== 'closed' && (
+              <button
+                onClick={handleClose}
+                disabled={loading}
+                className="flex-1 bg-red-600 text-white py-3 rounded-xl font-semibold hover:bg-red-700 transition disabled:opacity-50"
+                data-testid="close-rafd-button"
+              >
+                {loading ? '...' : t('close_rafd')}
+              </button>
+            )}
+          </div>
+        </div>
+
+        {/* QR Code for Sharing */}
+        <div className="bg-white rounded-2xl shadow-xl p-8 mb-6">
+          <h2 className="text-xl font-bold text-gray-800 mb-4 text-center">{t('share')}</h2>
+          <div className="flex justify-center">
+            <div className="bg-gray-50 p-4 rounded-xl" data-testid="rafd-qr-code">
+              <QRCodeSVG
+                value={rafd.share_link}
+                size={200}
+                level="H"
+                includeMargin={true}
+              />
+            </div>
+          </div>
+        </div>
+
+        {/* Contributors */}
+        <div className="bg-white rounded-2xl shadow-xl p-8">
+          <h2 className="text-xl font-bold text-gray-800 mb-4">{t('contributors')} ({contributors.length})</h2>
+          {contributors.length === 0 ? (
+            <p className="text-gray-500 text-center py-8">لا توجد مساهمات بعد</p>
+          ) : (
+            <div className="space-y-3">
+              {contributors.map((contrib) => (
+                <div key={contrib.id} className="flex items-center justify-between py-3 border-b last:border-0" data-testid="contributor-item">
+                  <div className="flex items-center gap-3">
+                    <div className="w-10 h-10 bg-purple-100 rounded-full flex items-center justify-center">
+                      <svg className="w-5 h-5 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                      </svg>
+                    </div>
+                    <div>
+                      <p className="font-medium text-gray-800">{contrib.contributor_name}</p>
+                      <p className="text-sm text-gray-500">{new Date(contrib.created_at).toLocaleDateString('ar')}</p>
+                    </div>
+                  </div>
+                  <span className="font-bold text-emerald-600">{contrib.amount.toFixed(2)} {t('sar')}</span>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      </div>
+
+      {/* Contribute Modal */}
+      {showContribute && (
+        <div className="fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50" onClick={() => setShowContribute(false)}>
+          <div className="bg-white rounded-2xl p-6 max-w-md w-full" onClick={(e) => e.stopPropagation()}>
+            <h2 className="text-2xl font-bold text-gray-800 mb-4">{t('contribute')}</h2>
+            <div className="mb-4">
+              <label className="block text-gray-700 font-medium mb-2">{t('amount')}</label>
+              <input
+                type="number"
+                step="0.01"
+                value={contributeAmount}
+                onChange={(e) => setContributeAmount(e.target.value)}
+                placeholder="0.00"
+                className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-emerald-500 focus:outline-none text-2xl"
+                data-testid="contribute-amount-input"
+              />
+            </div>
+            <div className="mb-6">
+              <label className="flex items-center gap-3 cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={anonymous}
+                  onChange={(e) => setAnonymous(e.target.checked)}
+                  className="w-5 h-5 text-emerald-600 rounded focus:ring-emerald-500"
+                  data-testid="anonymous-checkbox"
+                />
+                <span className="text-gray-700">{t('anonymous')}</span>
+              </label>
+            </div>
+            <div className="flex gap-3">
+              <button
+                onClick={() => setShowContribute(false)}
+                className="flex-1 py-3 border-2 border-gray-300 rounded-xl font-semibold text-gray-700 hover:bg-gray-50 transition"
+              >
+                {t('cancel')}
+              </button>
+              <button
+                onClick={handleContribute}
+                disabled={loading}
+                className="flex-1 py-3 bg-emerald-600 text-white rounded-xl font-semibold hover:bg-emerald-700 transition disabled:opacity-50"
+                data-testid="confirm-contribute-button"
+              >
+                {loading ? '...' : t('confirm')}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+export default RafdDetails;
