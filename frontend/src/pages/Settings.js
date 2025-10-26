@@ -1,0 +1,128 @@
+import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { useNavigate } from 'react-router-dom';
+import { updateProfile, removeToken } from '@/api';
+import { toast } from 'sonner';
+
+function Settings({ user, onUpdate }) {
+  const { t, i18n } = useTranslation();
+  const navigate = useNavigate();
+  const [name, setName] = useState(user.name);
+  const [language, setLanguage] = useState(user.language || 'ar');
+  const [loading, setLoading] = useState(false);
+
+  const handleSave = async () => {
+    setLoading(true);
+    try {
+      await updateProfile({ name, language });
+      i18n.changeLanguage(language);
+      toast.success(t('success'));
+      onUpdate();
+    } catch (error) {
+      toast.error(t('error'));
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleLogout = () => {
+    if (window.confirm('هل أنت متأكد من تسجيل الخروج؟')) {
+      removeToken();
+      window.location.href = '/auth';
+    }
+  };
+
+  return (
+    <div className="min-h-screen p-6 pb-20">
+      <div className="max-w-md mx-auto">
+        <button
+          onClick={() => navigate('/')}
+          className="text-emerald-600 mb-6 flex items-center gap-2 hover:text-emerald-700"
+        >
+          <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
+          </svg>
+          {t('back')}
+        </button>
+
+        <h1 className="text-3xl font-bold text-gray-800 mb-6">{t('settings')}</h1>
+
+        <div className="bg-white rounded-2xl shadow-xl p-8 mb-6">
+          <h2 className="text-xl font-bold text-gray-800 mb-6">{t('profile')}</h2>
+          
+          {/* Name */}
+          <div className="mb-6">
+            <label className="block text-gray-700 font-medium mb-2">{t('name')}</label>
+            <input
+              type="text"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-emerald-500 focus:outline-none"
+              data-testid="name-input"
+            />
+          </div>
+
+          {/* Phone (read-only) */}
+          <div className="mb-6">
+            <label className="block text-gray-700 font-medium mb-2">{t('phone_number')}</label>
+            <input
+              type="text"
+              value={user.phone}
+              disabled
+              className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl bg-gray-50 text-gray-600"
+            />
+          </div>
+
+          {/* Language */}
+          <div className="mb-6">
+            <label className="block text-gray-700 font-medium mb-2">{t('language')}</label>
+            <div className="grid grid-cols-2 gap-3">
+              <button
+                onClick={() => setLanguage('ar')}
+                className={`py-3 rounded-xl font-semibold transition ${
+                  language === 'ar'
+                    ? 'bg-emerald-600 text-white'
+                    : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                }`}
+                data-testid="arabic-button"
+              >
+                {t('arabic')}
+              </button>
+              <button
+                onClick={() => setLanguage('en')}
+                className={`py-3 rounded-xl font-semibold transition ${
+                  language === 'en'
+                    ? 'bg-emerald-600 text-white'
+                    : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                }`}
+                data-testid="english-button"
+              >
+                {t('english')}
+              </button>
+            </div>
+          </div>
+
+          <button
+            onClick={handleSave}
+            disabled={loading}
+            className="w-full bg-emerald-600 text-white py-3 rounded-xl font-semibold hover:bg-emerald-700 transition disabled:opacity-50"
+            data-testid="save-button"
+          >
+            {loading ? '...' : t('save')}
+          </button>
+        </div>
+
+        {/* Logout */}
+        <button
+          onClick={handleLogout}
+          className="w-full bg-red-600 text-white py-4 rounded-xl font-semibold hover:bg-red-700 transition"
+          data-testid="logout-button"
+        >
+          {t('logout')}
+        </button>
+      </div>
+    </div>
+  );
+}
+
+export default Settings;
