@@ -1,0 +1,130 @@
+import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { useNavigate } from 'react-router-dom';
+import { createRafd } from '@/api';
+import { toast } from 'sonner';
+
+function CreateRafd({ user }) {
+  const { t } = useTranslation();
+  const navigate = useNavigate();
+  const [name, setName] = useState('');
+  const [purpose, setPurpose] = useState('');
+  const [targetAmount, setTargetAmount] = useState('');
+  const [hideContributors, setHideContributors] = useState(false);
+  const [loading, setLoading] = useState(false);
+
+  const handleCreate = async (e) => {
+    e.preventDefault();
+    
+    if (!name || !purpose || !targetAmount || parseFloat(targetAmount) <= 0) {
+      toast.error('Please fill all fields');
+      return;
+    }
+
+    setLoading(true);
+    try {
+      const response = await createRafd({
+        name,
+        purpose,
+        target_amount: parseFloat(targetAmount),
+        hide_contributors: hideContributors
+      });
+      toast.success(t('rafd_created'));
+      navigate(`/rafd/${response.data.id}`);
+    } catch (error) {
+      toast.error(t('error'));
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <div className="min-h-screen p-6">
+      <div className="max-w-md mx-auto">
+        <button
+          onClick={() => navigate('/')}
+          className="text-emerald-600 mb-6 flex items-center gap-2 hover:text-emerald-700"
+        >
+          <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
+          </svg>
+          {t('back')}
+        </button>
+
+        <div className="bg-white rounded-2xl shadow-xl p-8">
+          <div className="text-center mb-6">
+            <div className="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
+              <svg className="w-8 h-8 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
+              </svg>
+            </div>
+            <h1 className="text-3xl font-bold text-gray-800">{t('create_rafd')}</h1>
+          </div>
+
+          <form onSubmit={handleCreate}>
+            <div className="mb-4">
+              <label className="block text-gray-700 font-medium mb-2">{t('rafd_name')}</label>
+              <input
+                type="text"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                placeholder="زفاف أحمد"
+                className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-emerald-500 focus:outline-none"
+                data-testid="rafd-name-input"
+              />
+            </div>
+
+            <div className="mb-4">
+              <label className="block text-gray-700 font-medium mb-2">{t('purpose')}</label>
+              <textarea
+                value={purpose}
+                onChange={(e) => setPurpose(e.target.value)}
+                placeholder="مساعدة في تكاليف الزفاف"
+                rows={3}
+                className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-emerald-500 focus:outline-none"
+                data-testid="rafd-purpose-input"
+              />
+            </div>
+
+            <div className="mb-4">
+              <label className="block text-gray-700 font-medium mb-2">{t('target_amount')}</label>
+              <input
+                type="number"
+                step="0.01"
+                value={targetAmount}
+                onChange={(e) => setTargetAmount(e.target.value)}
+                placeholder="10000.00"
+                className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-emerald-500 focus:outline-none text-2xl"
+                data-testid="rafd-target-input"
+              />
+            </div>
+
+            <div className="mb-6">
+              <label className="flex items-center gap-3 cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={hideContributors}
+                  onChange={(e) => setHideContributors(e.target.checked)}
+                  className="w-5 h-5 text-emerald-600 rounded focus:ring-emerald-500"
+                  data-testid="hide-contributors-checkbox"
+                />
+                <span className="text-gray-700">{t('hide_contributors')}</span>
+              </label>
+            </div>
+
+            <button
+              type="submit"
+              disabled={loading}
+              className="w-full bg-emerald-600 text-white py-4 rounded-xl font-semibold text-lg hover:bg-emerald-700 transition disabled:opacity-50"
+              data-testid="create-rafd-button"
+            >
+              {loading ? '...' : t('create')}
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default CreateRafd;
