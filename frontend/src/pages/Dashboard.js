@@ -1,0 +1,260 @@
+import { useState, useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
+import { Link } from 'react-router-dom';
+import { getBalance, getTransactions, topUpWallet, getNotifications } from '@/api';
+import { toast } from 'sonner';
+
+function Dashboard({ user, onLogout }) {
+  const { t } = useTranslation();
+  const [balance, setBalance] = useState(0);
+  const [transactions, setTransactions] = useState([]);
+  const [notifications, setNotifications] = useState([]);
+  const [showTopUp, setShowTopUp] = useState(false);
+  const [topUpAmount, setTopUpAmount] = useState('');
+  const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    loadData();
+  }, []);
+
+  const loadData = async () => {
+    try {
+      const [balanceRes, transactionsRes, notificationsRes] = await Promise.all([
+        getBalance(),
+        getTransactions(),
+        getNotifications()
+      ]);
+      setBalance(balanceRes.data.balance);
+      setTransactions(transactionsRes.data.slice(0, 5));
+      setNotifications(notificationsRes.data.filter(n => !n.read).slice(0, 3));
+    } catch (error) {
+      console.error('Failed to load data', error);
+    }
+  };
+
+  const handleTopUp = async () => {
+    if (!topUpAmount || parseFloat(topUpAmount) <= 0) {
+      toast.error(t('enter_amount'));
+      return;
+    }
+
+    setLoading(true);
+    try {
+      await topUpWallet(parseFloat(topUpAmount));
+      toast.success(t('transaction_successful'));
+      setShowTopUp(false);
+      setTopUpAmount('');
+      loadData();
+    } catch (error) {
+      toast.error(t('error'));
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <div className="min-h-screen pb-20">
+      {/* Header */}
+      <div className="bg-gradient-to-r from-emerald-600 to-teal-600 text-white p-6 rounded-b-3xl shadow-lg">
+        <div className="max-w-6xl mx-auto">
+          <div className="flex justify-between items-center mb-6">
+            <div>
+              <h1 className="text-2xl font-bold">{t('welcome')}, {user.name}</h1>
+              <p className="text-emerald-100">{user.phone}</p>
+            </div>
+            <div className="flex gap-2">
+              <Link
+                to="/notifications"
+                className="relative p-2 bg-white/20 rounded-full hover:bg-white/30 transition"
+                data-testid="notifications-icon"
+              >
+                <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
+                </svg>
+                {notifications.length > 0 && (
+                  <span className="absolute -top-1 -right-1 bg-red-500 text-xs w-5 h-5 rounded-full flex items-center justify-center">
+                    {notifications.length}
+                  </span>
+                )}
+              </Link>
+              <Link
+                to="/settings"
+                className="p-2 bg-white/20 rounded-full hover:bg-white/30 transition"
+                data-testid="settings-icon"
+              >
+                <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+              </Link>
+            </div>
+          </div>
+
+          {/* Balance Card */}
+          <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-6">
+            <p className="text-emerald-100 mb-2">{t('my_balance')}</p>
+            <div className="flex items-end justify-between">
+              <div>
+                <span className="text-5xl font-bold" data-testid="balance-amount">{balance.toFixed(2)}</span>
+                <span className="text-2xl ml-2">{t('sar')}</span>
+              </div>
+              <button
+                onClick={() => setShowTopUp(true)}
+                className="bg-white text-emerald-600 px-4 py-2 rounded-lg font-semibold hover:bg-emerald-50 transition"
+                data-testid="top-up-button"
+              >
+                + {t('top_up')}
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Quick Actions */}
+      <div className="max-w-6xl mx-auto px-6 -mt-8">
+        <div className="grid grid-cols-3 gap-4">
+          <Link
+            to="/send"
+            className="bg-white rounded-2xl p-6 shadow-md hover:shadow-lg transition text-center"
+            data-testid="send-money-button"
+          >
+            <div className="w-12 h-12 bg-emerald-100 rounded-full flex items-center justify-center mx-auto mb-3">
+              <svg className="w-6 h-6 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+              </svg>
+            </div>
+            <p className="font-semibold text-gray-800">{t('send_money')}</p>
+          </Link>
+
+          <Link
+            to="/receive"
+            className="bg-white rounded-2xl p-6 shadow-md hover:shadow-lg transition text-center"
+            data-testid="receive-money-button"
+          >
+            <div className="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-3">
+              <svg className="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m0 0l-4-4m4 4l4-4" />
+              </svg>
+            </div>
+            <p className="font-semibold text-gray-800">{t('receive_money')}</p>
+          </Link>
+
+          <Link
+            to="/create-rafd"
+            className="bg-white rounded-2xl p-6 shadow-md hover:shadow-lg transition text-center"
+            data-testid="create-rafd-button"
+          >
+            <div className="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-3">
+              <svg className="w-6 h-6 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
+              </svg>
+            </div>
+            <p className="font-semibold text-gray-800">{t('create_rafd')}</p>
+          </Link>
+        </div>
+      </div>
+
+      {/* My Rafds Link */}
+      <div className="max-w-6xl mx-auto px-6 mt-6">
+        <Link
+          to="/my-rafds"
+          className="block bg-white rounded-2xl p-4 shadow-md hover:shadow-lg transition"
+          data-testid="my-rafds-link"
+        >
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 bg-amber-100 rounded-full flex items-center justify-center">
+                <svg className="w-5 h-5 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+                </svg>
+              </div>
+              <span className="font-semibold text-gray-800">{t('my_rafds')}</span>
+            </div>
+            <svg className="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+            </svg>
+          </div>
+        </Link>
+      </div>
+
+      {/* Recent Transactions */}
+      <div className="max-w-6xl mx-auto px-6 mt-6">
+        <div className="bg-white rounded-2xl p-6 shadow-md">
+          <h2 className="text-xl font-bold text-gray-800 mb-4">{t('recent_transactions')}</h2>
+          {transactions.length === 0 ? (
+            <p className="text-gray-500 text-center py-8">{t('no_transactions')}</p>
+          ) : (
+            <div className="space-y-3">
+              {transactions.map((tx) => (
+                <div key={tx.id} className="flex items-center justify-between py-3 border-b last:border-0" data-testid="transaction-item">
+                  <div className="flex items-center gap-3">
+                    <div className={`w-10 h-10 rounded-full flex items-center justify-center ${
+                      tx.type === 'topup' ? 'bg-green-100' :
+                      tx.type === 'withdraw' ? 'bg-red-100' :
+                      tx.type === 'transfer' ? 'bg-blue-100' : 'bg-purple-100'
+                    }`}>
+                      <svg className={`w-5 h-5 ${
+                        tx.type === 'topup' ? 'text-green-600' :
+                        tx.type === 'withdraw' ? 'text-red-600' :
+                        tx.type === 'transfer' ? 'text-blue-600' : 'text-purple-600'
+                      }`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
+                      </svg>
+                    </div>
+                    <div>
+                      <p className="font-medium text-gray-800">{tx.description}</p>
+                      <p className="text-sm text-gray-500">{new Date(tx.created_at).toLocaleDateString('ar')}</p>
+                    </div>
+                  </div>
+                  <span className={`font-bold ${
+                    tx.from_user_id === user.id ? 'text-red-600' : 'text-green-600'
+                  }`}>
+                    {tx.from_user_id === user.id ? '-' : '+'}{tx.amount} {t('sar')}
+                  </span>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      </div>
+
+      {/* Top Up Modal */}
+      {showTopUp && (
+        <div className="fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50" onClick={() => setShowTopUp(false)}>
+          <div className="bg-white rounded-2xl p-6 max-w-md w-full" onClick={(e) => e.stopPropagation()}>
+            <h2 className="text-2xl font-bold text-gray-800 mb-4">{t('top_up')}</h2>
+            <div className="mb-4">
+              <label className="block text-gray-700 font-medium mb-2">{t('amount')}</label>
+              <input
+                type="number"
+                value={topUpAmount}
+                onChange={(e) => setTopUpAmount(e.target.value)}
+                placeholder="0.00"
+                className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-emerald-500 focus:outline-none"
+                data-testid="top-up-amount-input"
+              />
+            </div>
+            <div className="flex gap-3">
+              <button
+                onClick={() => setShowTopUp(false)}
+                className="flex-1 py-3 border-2 border-gray-300 rounded-xl font-semibold text-gray-700 hover:bg-gray-50 transition"
+              >
+                {t('cancel')}
+              </button>
+              <button
+                onClick={handleTopUp}
+                disabled={loading}
+                className="flex-1 py-3 bg-emerald-600 text-white rounded-xl font-semibold hover:bg-emerald-700 transition disabled:opacity-50"
+                data-testid="confirm-top-up-button"
+              >
+                {loading ? '...' : t('confirm')}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+export default Dashboard;
