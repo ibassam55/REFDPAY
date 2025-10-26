@@ -1,50 +1,105 @@
-import { useEffect } from "react";
-import "@/App.css";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import axios from "axios";
+import { useState, useEffect } from 'react';
+import '@/App.css';
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
+import '@/i18n';
+import { getCurrentUser, removeToken } from '@/api';
+import { Toaster } from 'sonner';
 
-const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
-const API = `${BACKEND_URL}/api`;
+// Pages
+import AuthPage from '@/pages/AuthPage';
+import Dashboard from '@/pages/Dashboard';
+import SendMoney from '@/pages/SendMoney';
+import ReceiveMoney from '@/pages/ReceiveMoney';
+import CreateRafd from '@/pages/CreateRafd';
+import RafdDetails from '@/pages/RafdDetails';
+import MyRafds from '@/pages/MyRafds';
+import Notifications from '@/pages/Notifications';
+import Settings from '@/pages/Settings';
 
-const Home = () => {
-  const helloWorldApi = async () => {
+function App() {
+  const { i18n } = useTranslation();
+  const [user, setUser] = useState(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    checkAuth();
+  }, []);
+
+  useEffect(() => {
+    // Set document direction based on language
+    document.dir = i18n.language === 'ar' ? 'rtl' : 'ltr';
+  }, [i18n.language]);
+
+  const checkAuth = async () => {
     try {
-      const response = await axios.get(`${API}/`);
-      console.log(response.data.message);
-    } catch (e) {
-      console.error(e, `errored out requesting / api`);
+      const response = await getCurrentUser();
+      setUser(response.data);
+      // Set user's preferred language
+      if (response.data.language) {
+        i18n.changeLanguage(response.data.language);
+      }
+    } catch (error) {
+      console.log('Not authenticated');
+    } finally {
+      setLoading(false);
     }
   };
 
-  useEffect(() => {
-    helloWorldApi();
-  }, []);
+  const handleLogout = () => {
+    removeToken();
+    setUser(null);
+  };
+
+  if (loading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-emerald-50 to-teal-50">
+        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-emerald-600"></div>
+      </div>
+    );
+  }
 
   return (
-    <div>
-      <header className="App-header">
-        <a
-          className="App-link"
-          href="https://emergent.sh"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <img src="https://avatars.githubusercontent.com/in/1201222?s=120&u=2686cf91179bbafbc7a71bfbc43004cf9ae1acea&v=4" />
-        </a>
-        <p className="mt-5">Building something incredible ~!</p>
-      </header>
-    </div>
-  );
-};
-
-function App() {
-  return (
-    <div className="App">
+    <div className="App min-h-screen bg-gradient-to-br from-emerald-50 to-teal-50">
+      <Toaster position="top-center" richColors />
       <BrowserRouter>
         <Routes>
-          <Route path="/" element={<Home />}>
-            <Route index element={<Home />} />
-          </Route>
+          <Route
+            path="/auth"
+            element={!user ? <AuthPage onLogin={checkAuth} /> : <Navigate to="/" />}
+          />
+          <Route
+            path="/"
+            element={user ? <Dashboard user={user} onLogout={handleLogout} /> : <Navigate to="/auth" />}
+          />
+          <Route
+            path="/send"
+            element={user ? <SendMoney user={user} /> : <Navigate to="/auth" />}
+          />
+          <Route
+            path="/receive"
+            element={user ? <ReceiveMoney user={user} /> : <Navigate to="/auth" />}
+          />
+          <Route
+            path="/create-rafd"
+            element={user ? <CreateRafd user={user} /> : <Navigate to="/auth" />}
+          />
+          <Route
+            path="/rafd/:id"
+            element={user ? <RafdDetails user={user} /> : <Navigate to="/auth" />}
+          />
+          <Route
+            path="/my-rafds"
+            element={user ? <MyRafds user={user} /> : <Navigate to="/auth" />}
+          />
+          <Route
+            path="/notifications"
+            element={user ? <Notifications user={user} /> : <Navigate to="/auth" />}
+          />
+          <Route
+            path="/settings"
+            element={user ? <Settings user={user} onUpdate={checkAuth} /> : <Navigate to="/auth" />}
+          />
         </Routes>
       </BrowserRouter>
     </div>
