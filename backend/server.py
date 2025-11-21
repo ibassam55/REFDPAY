@@ -158,6 +158,7 @@ class CreateRafdRequest(BaseModel):
     target_amount: float
     hide_contributors: bool = False
     template: Optional[str] = None
+    end_date: str  # ISO date string (YYYY-MM-DD)
 
 
 class ContributeRequest(BaseModel):
