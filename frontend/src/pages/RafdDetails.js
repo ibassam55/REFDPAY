@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useParams, useNavigate } from 'react-router-dom';
-import { getRafd, contributeToRafd, getRafdContributors, closeRafd } from '@/api';
+import { getRafd, contributeToRafd, getRafdContributors, closeRafd, addManualContribution, updateContribution, deleteContribution } from '@/api';
 import { toast } from 'sonner';
 import { QRCodeSVG } from 'qrcode.react';
 
@@ -13,9 +13,21 @@ function RafdDetails({ user }) {
   const [contributors, setContributors] = useState([]);
   const [showContribute, setShowContribute] = useState(false);
   const [showShareModal, setShowShareModal] = useState(false);
+  const [showManualAdd, setShowManualAdd] = useState(false);
+  const [showEditContribution, setShowEditContribution] = useState(false);
+  const [selectedContribution, setSelectedContribution] = useState(null);
   const [contributeAmount, setContributeAmount] = useState('');
   const [anonymous, setAnonymous] = useState(false);
   const [loading, setLoading] = useState(false);
+  
+  // Manual contribution fields
+  const [manualName, setManualName] = useState('');
+  const [manualAmount, setManualAmount] = useState('');
+  const [manualNote, setManualNote] = useState('');
+  
+  // Edit contribution fields
+  const [editName, setEditName] = useState('');
+  const [editAmount, setEditAmount] = useState('');
 
   useEffect(() => {
     loadData();
