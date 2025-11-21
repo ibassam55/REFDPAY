@@ -15,6 +15,9 @@ import WalletTemplates from '@/pages/WalletTemplates';
 import CreateRafd from '@/pages/CreateRafd';
 import RafdDetails from '@/pages/RafdDetails';
 import MyRafds from '@/pages/MyRafds';
+import ManagedRafds from '@/pages/ManagedRafds';
+import ParticipatingRafds from '@/pages/ParticipatingRafds';
+import AllRafds from '@/pages/AllRafds';
 import Notifications from '@/pages/Notifications';
 import Settings from '@/pages/Settings';
 
