@@ -82,6 +82,10 @@ function App() {
             element={user ? <ReceiveMoney user={user} /> : <Navigate to="/auth" />}
           />
           <Route
+            path="/wallet-templates"
+            element={user ? <WalletTemplates user={user} /> : <Navigate to="/auth" />}
+          />
+          <Route
             path="/create-rafd"
             element={user ? <CreateRafd user={user} /> : <Navigate to="/auth" />}
           />
