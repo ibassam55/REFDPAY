@@ -54,6 +54,14 @@ export const contributeToRafd = (rafd_id, amount, anonymous) =>
 export const getRafdContributors = (rafd_id) => axios.get(`${API}/rafd/${rafd_id}/contributors`);
 export const closeRafd = (rafd_id) => api.post(`/rafd/${rafd_id}/close`);
 
+// Manual Contribution Management APIs
+export const addManualContribution = (rafd_id, contributor_name, amount, note) =>
+  api.post(`/rafd/${rafd_id}/manual-contribution`, { contributor_name, amount, note });
+export const updateContribution = (rafd_id, contribution_id, data) =>
+  api.patch(`/rafd/${rafd_id}/contribution/${contribution_id}`, data);
+export const deleteContribution = (rafd_id, contribution_id) =>
+  api.delete(`/rafd/${rafd_id}/contribution/${contribution_id}`);
+
 // Dashboard APIs
 export const getDashboardStats = () => api.get('/dashboard/stats');
 
