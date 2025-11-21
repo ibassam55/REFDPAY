@@ -40,6 +40,11 @@ function CreateRafd({ user }) {
       return;
     }
 
+    if (!endDate) {
+      toast.error('الرجاء تحديد تاريخ الإغلاق');
+      return;
+    }
+
     setLoading(true);
     try {
       const response = await createRafd({
@@ -47,7 +52,8 @@ function CreateRafd({ user }) {
         purpose,
         target_amount: parseFloat(targetAmount),
         hide_contributors: hideContributors,
-        template: template
+        template: template,
+        end_date: endDate
       });
       toast.success(t('rafd_created'));
       navigate(`/rafd/${response.data.id}`);
