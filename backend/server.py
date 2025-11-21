@@ -418,6 +418,58 @@ async def get_transactions(authorization: str = Header(None)):
     return transactions
 
 
+@api_router.get("/dashboard/stats")
+async def get_dashboard_stats(authorization: str = Header(None)):
+    """Get dashboard statistics"""
+    user = await get_user_from_token(authorization)
+    
+    # Get managed rafds (created by user)
+    managed_rafds = await db.rafds.find({"creator_id": user.id}, {"_id": 0}).to_list(1000)
+    managed_balance = sum(rafd.get('current_amount', 0) for rafd in managed_rafds)
+    managed_count = len(managed_rafds)
+    
+    # Get participating rafds (contributed by user but not creator)
+    contributions = await db.contributions.find({"contributor_id": user.id}, {"_id": 0}).to_list(1000)
+    participating_rafd_ids = list(set(c['rafd_id'] for c in contributions))
+    
+    # Filter out managed rafds from participating
+    participating_count = 0
+    for rafd_id in participating_rafd_ids:
+        rafd = await db.rafds.find_one({"id": rafd_id, "creator_id": {"$ne": user.id}}, {"_id": 0})
+        if rafd:
+            participating_count += 1
+    
+    return {
+        "my_balance": user.balance,
+        "managed_balance": managed_balance,
+        "managed_count": managed_count,
+        "participating_count": participating_count,
+        "total_rafds": managed_count + participating_count
+    }
+
+
+@api_router.get("/rafd/participating")
+async def get_participating_rafds(authorization: str = Header(None)):
+    """Get rafds where user is a participant (not creator)"""
+    user = await get_user_from_token(authorization)
+    
+    # Get user's contributions
+    contributions = await db.contributions.find({"contributor_id": user.id}, {"_id": 0}).to_list(1000)
+    participating_rafd_ids = list(set(c['rafd_id'] for c in contributions))
+    
+    # Get rafd details
+    rafds = []
+    for rafd_id in participating_rafd_ids:
+        rafd = await db.rafds.find_one({"id": rafd_id, "creator_id": {"$ne": user.id}}, {"_id": 0})
+        if rafd:
+            rafds.append(rafd)
+    
+    # Sort by created_at
+    rafds.sort(key=lambda x: x.get('created_at', ''), reverse=True)
+    
+    return rafds
+
+
 # Transfer Routes
 @api_router.post("/transfer/send")
 async def send_money(
