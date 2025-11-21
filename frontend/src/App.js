@@ -11,6 +11,7 @@ import AuthPage from '@/pages/AuthPage';
 import Dashboard from '@/pages/Dashboard';
 import SendMoney from '@/pages/SendMoney';
 import ReceiveMoney from '@/pages/ReceiveMoney';
+import WalletTemplates from '@/pages/WalletTemplates';
 import CreateRafd from '@/pages/CreateRafd';
 import RafdDetails from '@/pages/RafdDetails';
 import MyRafds from '@/pages/MyRafds';
