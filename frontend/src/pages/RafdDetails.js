@@ -256,6 +256,32 @@ function RafdDetails({ user }) {
           </div>
         </div>
 
+        {/* Manual Contribution Section (Owner Only) */}
+        {isOwner && rafd.status === 'active' && (
+          <div className="bg-gradient-to-r from-indigo-50 to-purple-50 rounded-2xl shadow-md p-6 mb-6 border-2 border-indigo-200">
+            <div className="flex items-center justify-between mb-4">
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 bg-indigo-100 rounded-full flex items-center justify-center">
+                  <svg className="w-5 h-5 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
+                  </svg>
+                </div>
+                <div>
+                  <h3 className="text-lg font-bold text-gray-800">إضافة مساهمة يدوية</h3>
+                  <p className="text-sm text-gray-600">أضف مساهمة لشخص غير مسجل في التطبيق</p>
+                </div>
+              </div>
+              <button
+                onClick={() => setShowManualAdd(true)}
+                className="bg-indigo-600 text-white px-6 py-2 rounded-lg font-semibold hover:bg-indigo-700 transition"
+                data-testid="add-manual-contribution-button"
+              >
+                + إضافة
+              </button>
+            </div>
+          </div>
+        )}
+
         {/* Contributors */}
         <div className="bg-white rounded-2xl shadow-xl p-8">
           <h2 className="text-xl font-bold text-gray-800 mb-4">{t('contributors')} ({contributors.length})</h2>
