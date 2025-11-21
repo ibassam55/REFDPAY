@@ -13,6 +13,7 @@ function CreateRafd({ user }) {
   const [name, setName] = useState('');
   const [purpose, setPurpose] = useState('');
   const [targetAmount, setTargetAmount] = useState('');
+  const [endDate, setEndDate] = useState('');
   const [hideContributors, setHideContributors] = useState(false);
   const [loading, setLoading] = useState(false);
 
