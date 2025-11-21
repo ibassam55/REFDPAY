@@ -125,6 +125,22 @@ function CreateRafd({ user }) {
               />
             </div>
 
+            <div className="mb-4">
+              <label className="block text-gray-700 font-medium mb-2">
+                <span className="text-red-600">*</span> تاريخ إغلاق الرفدة
+              </label>
+              <input
+                type="date"
+                value={endDate}
+                onChange={(e) => setEndDate(e.target.value)}
+                min={new Date().toISOString().split('T')[0]}
+                className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-emerald-500 focus:outline-none"
+                data-testid="rafd-end-date-input"
+                required
+              />
+              <p className="text-sm text-gray-500 mt-2">حدد آخر يوم لاستقبال المساهمات</p>
+            </div>
+
             <div className="mb-6">
               <label className="flex items-center gap-3 cursor-pointer">
                 <input
