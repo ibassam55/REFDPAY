@@ -45,7 +45,8 @@ function CreateRafd({ user }) {
         name,
         purpose,
         target_amount: parseFloat(targetAmount),
-        hide_contributors: hideContributors
+        hide_contributors: hideContributors,
+        template: template
       });
       toast.success(t('rafd_created'));
       navigate(`/rafd/${response.data.id}`);
