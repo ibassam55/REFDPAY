@@ -445,6 +445,113 @@ function RafdDetails({ user }) {
           </div>
         </div>
       )}
+
+      {/* Manual Add Modal */}
+      {showManualAdd && (
+        <div className="fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50" onClick={() => setShowManualAdd(false)}>
+          <div className="bg-white rounded-2xl p-6 max-w-md w-full" onClick={(e) => e.stopPropagation()}>
+            <h2 className="text-2xl font-bold text-gray-800 mb-4">إضافة مساهمة يدوية</h2>
+            <div className="mb-4">
+              <label className="block text-gray-700 font-medium mb-2">اسم المساهم</label>
+              <input
+                type="text"
+                value={manualName}
+                onChange={(e) => setManualName(e.target.value)}
+                placeholder="أحمد محمد"
+                className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-emerald-500 focus:outline-none"
+                data-testid="manual-name-input"
+              />
+            </div>
+            <div className="mb-4">
+              <label className="block text-gray-700 font-medium mb-2">المبلغ</label>
+              <input
+                type="number"
+                step="0.01"
+                value={manualAmount}
+                onChange={(e) => setManualAmount(e.target.value)}
+                placeholder="0.00"
+                className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-emerald-500 focus:outline-none text-2xl"
+                data-testid="manual-amount-input"
+              />
+            </div>
+            <div className="mb-6">
+              <label className="block text-gray-700 font-medium mb-2">ملاحظة (اختياري)</label>
+              <textarea
+                value={manualNote}
+                onChange={(e) => setManualNote(e.target.value)}
+                placeholder="ملاحظة..."
+                rows={2}
+                className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-emerald-500 focus:outline-none"
+                data-testid="manual-note-input"
+              />
+            </div>
+            <div className="flex gap-3">
+              <button
+                onClick={() => setShowManualAdd(false)}
+                className="flex-1 py-3 border-2 border-gray-300 rounded-xl font-semibold text-gray-700 hover:bg-gray-50 transition"
+              >
+                إلغاء
+              </button>
+              <button
+                onClick={handleManualAdd}
+                disabled={loading}
+                className="flex-1 py-3 bg-indigo-600 text-white rounded-xl font-semibold hover:bg-indigo-700 transition disabled:opacity-50"
+                data-testid="confirm-manual-add-button"
+              >
+                {loading ? '...' : 'إضافة'}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Edit Contribution Modal */}
+      {showEditContribution && selectedContribution && (
+        <div className="fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50" onClick={() => setShowEditContribution(false)}>
+          <div className="bg-white rounded-2xl p-6 max-w-md w-full" onClick={(e) => e.stopPropagation()}>
+            <h2 className="text-2xl font-bold text-gray-800 mb-4">تعديل المساهمة</h2>
+            <div className="mb-4">
+              <label className="block text-gray-700 font-medium mb-2">اسم المساهم</label>
+              <input
+                type="text"
+                value={editName}
+                onChange={(e) => setEditName(e.target.value)}
+                placeholder="اسم جديد"
+                className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-emerald-500 focus:outline-none"
+                data-testid="edit-name-input"
+              />
+            </div>
+            <div className="mb-6">
+              <label className="block text-gray-700 font-medium mb-2">المبلغ</label>
+              <input
+                type="number"
+                step="0.01"
+                value={editAmount}
+                onChange={(e) => setEditAmount(e.target.value)}
+                placeholder="0.00"
+                className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-emerald-500 focus:outline-none text-2xl"
+                data-testid="edit-amount-input"
+              />
+            </div>
+            <div className="flex gap-3">
+              <button
+                onClick={() => setShowEditContribution(false)}
+                className="flex-1 py-3 border-2 border-gray-300 rounded-xl font-semibold text-gray-700 hover:bg-gray-50 transition"
+              >
+                إلغاء
+              </button>
+              <button
+                onClick={handleEditContribution}
+                disabled={loading}
+                className="flex-1 py-3 bg-blue-600 text-white rounded-xl font-semibold hover:bg-blue-700 transition disabled:opacity-50"
+                data-testid="confirm-edit-button"
+              >
+                {loading ? '...' : 'حفظ'}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
