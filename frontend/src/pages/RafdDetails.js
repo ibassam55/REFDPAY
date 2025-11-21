@@ -177,21 +177,6 @@ function RafdDetails({ user }) {
           </div>
         </div>
 
-        {/* QR Code for Sharing */}
-        <div className="bg-white rounded-2xl shadow-xl p-8 mb-6">
-          <h2 className="text-xl font-bold text-gray-800 mb-4 text-center">{t('share')}</h2>
-          <div className="flex justify-center">
-            <div className="bg-gray-50 p-4 rounded-xl" data-testid="rafd-qr-code">
-              <QRCodeSVG
-                value={rafd.share_link}
-                size={200}
-                level="H"
-                includeMargin={true}
-              />
-            </div>
-          </div>
-        </div>
-
         {/* Contributors */}
         <div className="bg-white rounded-2xl shadow-xl p-8">
           <h2 className="text-xl font-bold text-gray-800 mb-4">{t('contributors')} ({contributors.length})</h2>
