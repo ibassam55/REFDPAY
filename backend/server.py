@@ -156,6 +156,7 @@ class CreateRafdRequest(BaseModel):
     purpose: str
     target_amount: float
     hide_contributors: bool = False
+    template: Optional[str] = None
 
 
 class ContributeRequest(BaseModel):
