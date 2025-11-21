@@ -48,10 +48,14 @@ export const sendMoney = (to_phone, amount) => api.post('/transfer/send', { to_p
 export const createRafd = (data) => api.post('/rafd/create', data);
 export const getRafd = (rafd_id) => axios.get(`${API}/rafd/${rafd_id}`);
 export const getMyRafds = () => api.get('/rafd/my/list');
+export const getParticipatingRafds = () => api.get('/rafd/participating');
 export const contributeToRafd = (rafd_id, amount, anonymous) => 
   api.post(`/rafd/${rafd_id}/contribute`, { amount, anonymous });
 export const getRafdContributors = (rafd_id) => axios.get(`${API}/rafd/${rafd_id}/contributors`);
 export const closeRafd = (rafd_id) => api.post(`/rafd/${rafd_id}/close`);
+
+// Dashboard APIs
+export const getDashboardStats = () => api.get('/dashboard/stats');
 
 // Notifications APIs
 export const getNotifications = () => api.get('/notifications');
