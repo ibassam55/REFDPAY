@@ -1,17 +1,35 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
 import { createRafd } from '@/api';
 import { toast } from 'sonner';
 
 function CreateRafd({ user }) {
   const { t } = useTranslation();
   const navigate = useNavigate();
+  const location = useLocation();
+  const template = location.state?.template || 'custom';
+  
   const [name, setName] = useState('');
   const [purpose, setPurpose] = useState('');
   const [targetAmount, setTargetAmount] = useState('');
   const [hideContributors, setHideContributors] = useState(false);
   const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    // Set placeholder based on template
+    const placeholders = {
+      wedding: { name: 'زفاف محمد وسارة', purpose: 'مساهمة في تكاليف الزفاف' },
+      trip: { name: 'رحلة العائلة', purpose: 'رحلة صيفية إلى أبها' },
+      event: { name: 'حفل التخرج', purpose: 'تنظيم حفل التخرج' },
+      group: { name: 'هدية جماعية', purpose: 'شراء هدية للأستاذ' },
+      custom: { name: '', purpose: '' }
+    };
+    
+    if (placeholders[template]) {
+      // Just keep them as hints, don't set values
+    }
+  }, [template]);
 
   const handleCreate = async (e) => {
     e.preventDefault();
