@@ -572,7 +572,8 @@ async def create_rafd(
         purpose=request.purpose,
         target_amount=request.target_amount,
         hide_contributors=request.hide_contributors,
-        share_link=share_link
+        share_link=share_link,
+        template=request.template
     )
     
     doc = rafd.model_dump()
