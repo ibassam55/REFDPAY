@@ -81,6 +81,7 @@ class Rafd(BaseModel):
     hide_contributors: bool = False
     share_link: str
     template: Optional[str] = None  # wedding, trip, event, group, custom
+    end_date: str  # ISO date string (required)
     created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
     closed_at: Optional[datetime] = None
 
