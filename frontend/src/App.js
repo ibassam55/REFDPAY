@@ -101,6 +101,18 @@ function App() {
             element={user ? <MyRafds user={user} /> : <Navigate to="/auth" />}
           />
           <Route
+            path="/managed-rafds"
+            element={user ? <ManagedRafds user={user} /> : <Navigate to="/auth" />}
+          />
+          <Route
+            path="/participating-rafds"
+            element={user ? <ParticipatingRafds user={user} /> : <Navigate to="/auth" />}
+          />
+          <Route
+            path="/all-rafds"
+            element={user ? <AllRafds user={user} /> : <Navigate to="/auth" />}
+          />
+          <Route
             path="/notifications"
             element={user ? <Notifications user={user} /> : <Navigate to="/auth" />}
           />
