@@ -155,10 +155,6 @@ function RafdDetails({ user }) {
       setLoading(false);
     }
   };
-    } finally {
-      setLoading(false);
-    }
-  };
 
   if (!rafd) {
     return (
