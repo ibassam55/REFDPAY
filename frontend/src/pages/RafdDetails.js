@@ -12,12 +12,20 @@ function RafdDetails({ user }) {
   const [rafd, setRafd] = useState(null);
   const [contributors, setContributors] = useState([]);
   const [showContribute, setShowContribute] = useState(false);
+  const [showShareModal, setShowShareModal] = useState(false);
   const [contributeAmount, setContributeAmount] = useState('');
   const [anonymous, setAnonymous] = useState(false);
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
     loadData();
+    
+    // Real-time updates every 5 seconds
+    const interval = setInterval(() => {
+      loadData();
+    }, 5000);
+    
+    return () => clearInterval(interval);
   }, [id]);
 
   const loadData = async () => {
