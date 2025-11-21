@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
-import { getBalance, getTransactions, topUpWallet, getNotifications } from '@/api';
+import { getBalance, getTransactions, topUpWallet, getNotifications, getDashboardStats } from '@/api';
 import { toast } from 'sonner';
 
 function Dashboard({ user, onLogout }) {
