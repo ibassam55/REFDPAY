@@ -777,6 +777,181 @@ async def close_rafd(
     }
 
 
+# Manual Contribution Management Routes (for Rafd owners)
+class ManualContributionRequest(BaseModel):
+    contributor_name: str
+    amount: float
+    note: Optional[str] = None
+
+
+@api_router.post("/rafd/{rafd_id}/manual-contribution")
+async def add_manual_contribution(
+    rafd_id: str,
+    request: ManualContributionRequest,
+    authorization: str = Header(None)
+):
+    """Add manual contribution (for non-registered contributors)"""
+    user = await get_user_from_token(authorization)
+    
+    if request.amount <= 0:
+        raise HTTPException(status_code=400, detail="Amount must be positive")
+    
+    # Get Rafd
+    rafd = await db.rafds.find_one({"id": rafd_id}, {"_id": 0})
+    if not rafd:
+        raise HTTPException(status_code=404, detail="Rafd not found")
+    
+    rafd_obj = Rafd(**rafd)
+    
+    # Only creator can add manual contributions
+    if rafd_obj.creator_id != user.id:
+        raise HTTPException(status_code=403, detail="Only creator can add manual contributions")
+    
+    if rafd_obj.status != RafdStatus.active:
+        raise HTTPException(status_code=400, detail="Rafd is not active")
+    
+    # Update Rafd amount
+    new_amount = rafd_obj.current_amount + request.amount
+    update_data = {"current_amount": new_amount}
+    
+    # Check if goal reached
+    if new_amount >= rafd_obj.target_amount:
+        update_data['status'] = RafdStatus.completed.value
+    
+    await db.rafds.update_one(
+        {"id": rafd_id},
+        {"$set": update_data}
+    )
+    
+    # Create contribution record (manual, no user_id)
+    contribution = Contribution(
+        rafd_id=rafd_id,
+        contributor_id="manual",  # Special ID for manual contributions
+        contributor_name=request.contributor_name,
+        amount=request.amount,
+        anonymous=False
+    )
+    doc = contribution.model_dump()
+    doc['created_at'] = doc['created_at'].isoformat()
+    if request.note:
+        doc['note'] = request.note
+    await db.contributions.insert_one(doc)
+    
+    # If goal reached, notify creator
+    if new_amount >= rafd_obj.target_amount:
+        await create_notification(
+            rafd_obj.creator_id,
+            "Goal Reached!",
+            f"Your Rafd '{rafd_obj.name}' has reached its goal!",
+            "goal_reached"
+        )
+    
+    return {
+        "success": True,
+        "contribution": contribution
+    }
+
+
+class UpdateContributionRequest(BaseModel):
+    contributor_name: Optional[str] = None
+    amount: Optional[float] = None
+
+
+@api_router.patch("/rafd/{rafd_id}/contribution/{contribution_id}")
+async def update_contribution(
+    rafd_id: str,
+    contribution_id: str,
+    request: UpdateContributionRequest,
+    authorization: str = Header(None)
+):
+    """Update a contribution (name or amount)"""
+    user = await get_user_from_token(authorization)
+    
+    # Get Rafd
+    rafd = await db.rafds.find_one({"id": rafd_id}, {"_id": 0})
+    if not rafd:
+        raise HTTPException(status_code=404, detail="Rafd not found")
+    
+    rafd_obj = Rafd(**rafd)
+    
+    # Only creator can update contributions
+    if rafd_obj.creator_id != user.id:
+        raise HTTPException(status_code=403, detail="Only creator can update contributions")
+    
+    # Get contribution
+    contribution = await db.contributions.find_one({"id": contribution_id, "rafd_id": rafd_id}, {"_id": 0})
+    if not contribution:
+        raise HTTPException(status_code=404, detail="Contribution not found")
+    
+    old_amount = contribution['amount']
+    
+    # Update contribution
+    update_data = {}
+    if request.contributor_name:
+        update_data['contributor_name'] = request.contributor_name
+    if request.amount and request.amount > 0:
+        update_data['amount'] = request.amount
+        
+        # Update rafd total
+        amount_diff = request.amount - old_amount
+        new_rafd_amount = rafd_obj.current_amount + amount_diff
+        
+        rafd_update = {"current_amount": new_rafd_amount}
+        if new_rafd_amount >= rafd_obj.target_amount:
+            rafd_update['status'] = RafdStatus.completed.value
+        
+        await db.rafds.update_one(
+            {"id": rafd_id},
+            {"$set": rafd_update}
+        )
+    
+    if update_data:
+        await db.contributions.update_one(
+            {"id": contribution_id},
+            {"$set": update_data}
+        )
+    
+    return {"success": True}
+
+
+@api_router.delete("/rafd/{rafd_id}/contribution/{contribution_id}")
+async def delete_contribution(
+    rafd_id: str,
+    contribution_id: str,
+    authorization: str = Header(None)
+):
+    """Delete a contribution"""
+    user = await get_user_from_token(authorization)
+    
+    # Get Rafd
+    rafd = await db.rafds.find_one({"id": rafd_id}, {"_id": 0})
+    if not rafd:
+        raise HTTPException(status_code=404, detail="Rafd not found")
+    
+    rafd_obj = Rafd(**rafd)
+    
+    # Only creator can delete contributions
+    if rafd_obj.creator_id != user.id:
+        raise HTTPException(status_code=403, detail="Only creator can delete contributions")
+    
+    # Get contribution
+    contribution = await db.contributions.find_one({"id": contribution_id, "rafd_id": rafd_id}, {"_id": 0})
+    if not contribution:
+        raise HTTPException(status_code=404, detail="Contribution not found")
+    
+    # Update rafd total (subtract the contribution)
+    new_rafd_amount = rafd_obj.current_amount - contribution['amount']
+    await db.rafds.update_one(
+        {"id": rafd_id},
+        {"$set": {"current_amount": max(0, new_rafd_amount)}}
+    )
+    
+    # Delete contribution
+    await db.contributions.delete_one({"id": contribution_id})
+    
+    return {"success": True}
+
+
 # Notifications Routes
 @api_router.get("/notifications")
 async def get_notifications(authorization: str = Header(None)):
