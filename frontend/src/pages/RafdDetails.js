@@ -216,6 +216,78 @@ function RafdDetails({ user }) {
             </div>
           </div>
 
+          {/* Remaining/Surplus Amount */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+            {rafd.current_amount < rafd.target_amount ? (
+              <div className="bg-amber-50 border-2 border-amber-200 rounded-xl p-4">
+                <div className="flex items-center gap-2 mb-2">
+                  <svg className="w-5 h-5 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                  <span className="text-sm font-semibold text-amber-800">المبلغ المتبقي</span>
+                </div>
+                <p className="text-2xl font-bold text-amber-600" data-testid="remaining-amount">
+                  {(rafd.target_amount - rafd.current_amount).toFixed(2)} {t('sar')}
+                </p>
+              </div>
+            ) : (
+              <div className="bg-green-50 border-2 border-green-200 rounded-xl p-4">
+                <div className="flex items-center gap-2 mb-2">
+                  <svg className="w-5 h-5 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                  <span className="text-sm font-semibold text-green-800">فائض</span>
+                </div>
+                <p className="text-2xl font-bold text-green-600" data-testid="surplus-amount">
+                  +{(rafd.current_amount - rafd.target_amount).toFixed(2)} {t('sar')}
+                </p>
+              </div>
+            )}
+
+            {/* Days Remaining Counter */}
+            {rafd.end_date && (() => {
+              const today = new Date();
+              const endDate = new Date(rafd.end_date);
+              const diffTime = endDate - today;
+              const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+              
+              return (
+                <div className={`border-2 rounded-xl p-4 ${
+                  diffDays < 0 ? 'bg-red-50 border-red-200' :
+                  diffDays <= 3 ? 'bg-orange-50 border-orange-200' :
+                  'bg-blue-50 border-blue-200'
+                }`}>
+                  <div className="flex items-center gap-2 mb-2">
+                    <svg className={`w-5 h-5 ${
+                      diffDays < 0 ? 'text-red-600' :
+                      diffDays <= 3 ? 'text-orange-600' :
+                      'text-blue-600'
+                    }`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                    </svg>
+                    <span className={`text-sm font-semibold ${
+                      diffDays < 0 ? 'text-red-800' :
+                      diffDays <= 3 ? 'text-orange-800' :
+                      'text-blue-800'
+                    }`}>
+                      {diffDays < 0 ? 'منتهية' : 'الأيام المتبقية'}
+                    </span>
+                  </div>
+                  <p className={`text-2xl font-bold ${
+                    diffDays < 0 ? 'text-red-600' :
+                    diffDays <= 3 ? 'text-orange-600' :
+                    'text-blue-600'
+                  }`} data-testid="days-remaining">
+                    {diffDays < 0 ? `منذ ${Math.abs(diffDays)} يوم` : `${diffDays} يوم`}
+                  </p>
+                  <p className="text-xs text-gray-600 mt-1">
+                    تاريخ الإغلاق: {new Date(rafd.end_date).toLocaleDateString('ar-SA')}
+                  </p>
+                </div>
+              );
+            })()}
+          </div>
+
           {/* Actions */}
           <div className="flex gap-3">
             {!isOwner && rafd.status === 'active' && (
