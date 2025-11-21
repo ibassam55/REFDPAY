@@ -26,14 +26,16 @@ function Dashboard({ user, onLogout }) {
 
   const loadData = async () => {
     try {
-      const [balanceRes, transactionsRes, notificationsRes] = await Promise.all([
+      const [balanceRes, transactionsRes, notificationsRes, statsRes] = await Promise.all([
         getBalance(),
         getTransactions(),
-        getNotifications()
+        getNotifications(),
+        getDashboardStats()
       ]);
       setBalance(balanceRes.data.balance);
       setTransactions(transactionsRes.data.slice(0, 5));
       setNotifications(notificationsRes.data.filter(n => !n.read).slice(0, 3));
+      setStats(statsRes.data);
     } catch (error) {
       console.error('Failed to load data', error);
     }
