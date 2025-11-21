@@ -93,6 +93,73 @@ function RafdDetails({ user }) {
     }
   };
 
+  const handleManualAdd = async () => {
+    if (!manualName || !manualAmount || parseFloat(manualAmount) <= 0) {
+      toast.error('الرجاء إدخال الاسم والمبلغ');
+      return;
+    }
+
+    setLoading(true);
+    try {
+      await addManualContribution(id, manualName, parseFloat(manualAmount), manualNote);
+      toast.success('تمت إضافة المساهمة بنجاح!');
+      setShowManualAdd(false);
+      setManualName('');
+      setManualAmount('');
+      setManualNote('');
+      loadData();
+    } catch (error) {
+      toast.error('فشلت إضافة المساهمة');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleEditContribution = async () => {
+    if (!editName && !editAmount) {
+      toast.error('الرجاء تعديل الاسم أو المبلغ');
+      return;
+    }
+
+    setLoading(true);
+    try {
+      const updateData = {};
+      if (editName) updateData.contributor_name = editName;
+      if (editAmount && parseFloat(editAmount) > 0) updateData.amount = parseFloat(editAmount);
+
+      await updateContribution(id, selectedContribution.id, updateData);
+      toast.success('تم تحديث المساهمة بنجاح!');
+      setShowEditContribution(false);
+      setSelectedContribution(null);
+      setEditName('');
+      setEditAmount('');
+      loadData();
+    } catch (error) {
+      toast.error('فشل تحديث المساهمة');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleDeleteContribution = async (contributionId) => {
+    if (!window.confirm('هل أنت متأكد من حذف هذه المساهمة؟')) return;
+
+    setLoading(true);
+    try {
+      await deleteContribution(id, contributionId);
+      toast.success('تم حذف المساهمة بنجاح!');
+      loadData();
+    } catch (error) {
+      toast.error('فشل حذف المساهمة');
+    } finally {
+      setLoading(false);
+    }
+  };
+    } finally {
+      setLoading(false);
+    }
+  };
+
   if (!rafd) {
     return (
       <div className="min-h-screen flex items-center justify-center">
