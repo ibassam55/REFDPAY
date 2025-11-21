@@ -9,6 +9,13 @@ function Dashboard({ user, onLogout }) {
   const [balance, setBalance] = useState(0);
   const [transactions, setTransactions] = useState([]);
   const [notifications, setNotifications] = useState([]);
+  const [stats, setStats] = useState({
+    my_balance: 0,
+    managed_balance: 0,
+    managed_count: 0,
+    participating_count: 0,
+    total_rafds: 0
+  });
   const [showTopUp, setShowTopUp] = useState(false);
   const [topUpAmount, setTopUpAmount] = useState('');
   const [loading, setLoading] = useState(false);
