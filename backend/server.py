@@ -154,7 +154,7 @@ class SendMoneyRequest(BaseModel):
 
 class CreateRafdRequest(BaseModel):
     name: str
-    purpose: str
+    purpose: Optional[str] = ""  # Optional field
     target_amount: float
     hide_contributors: bool = False
     template: Optional[str] = None
