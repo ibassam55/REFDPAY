@@ -64,7 +64,7 @@ function AuthPage({ onLogin }) {
           <div className="inline-block mb-4">
             <img 
               src="/logo.jpg" 
-              alt="Rafda Pay Logo" 
+              alt="Refda Pay Logo" 
               className="w-32 h-32 rounded-2xl shadow-lg object-cover"
             />
           </div>
