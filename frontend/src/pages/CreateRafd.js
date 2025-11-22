@@ -101,11 +101,11 @@ function CreateRafd({ user }) {
             </div>
 
             <div className="mb-4">
-              <label className="block text-gray-700 font-medium mb-2">{t('purpose')}</label>
+              <label className="block text-gray-700 font-medium mb-2">الغرض (اختياري)</label>
               <textarea
                 value={purpose}
                 onChange={(e) => setPurpose(e.target.value)}
-                placeholder="مساعدة في تكاليف الزفاف"
+                placeholder="مساهمة في تكاليف الزفاف"
                 rows={3}
                 className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-emerald-500 focus:outline-none"
                 data-testid="rafd-purpose-input"
