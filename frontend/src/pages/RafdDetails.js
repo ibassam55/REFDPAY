@@ -160,6 +160,41 @@ function RafdDetails({ user }) {
     }
   };
 
+  const handleEditRafd = async () => {
+    if (!editRafdTarget || parseFloat(editRafdTarget) <= 0) {
+      toast.error('الرجاء إدخال مبلغ صحيح');
+      return;
+    }
+
+    setLoading(true);
+    try {
+      await updateRafd(id, { target_amount: parseFloat(editRafdTarget) });
+      toast.success('تم تحديث الرفدة بنجاح!');
+      setShowEditRafd(false);
+      setEditRafdTarget('');
+      loadData();
+    } catch (error) {
+      toast.error('فشل تحديث الرفدة');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleDeleteRafd = async () => {
+    if (!window.confirm('هل أنت متأكد من إلغاء الرفدة بالكامل؟ سيتم حذف جميع المساهمات!')) return;
+
+    setLoading(true);
+    try {
+      await deleteRafd(id);
+      toast.success('تم إلغاء الرفدة بنجاح');
+      navigate('/managed-rafds');
+    } catch (error) {
+      toast.error('فشل إلغاء الرفدة');
+    } finally {
+      setLoading(false);
+    }
+  };
+
   if (!rafd) {
     return (
       <div className="min-h-screen flex items-center justify-center">
