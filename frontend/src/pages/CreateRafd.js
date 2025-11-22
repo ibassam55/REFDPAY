@@ -35,8 +35,8 @@ function CreateRafd({ user }) {
   const handleCreate = async (e) => {
     e.preventDefault();
     
-    if (!name || !purpose || !targetAmount || parseFloat(targetAmount) <= 0) {
-      toast.error('Please fill all fields');
+    if (!name || !targetAmount || parseFloat(targetAmount) <= 0) {
+      toast.error('الرجاء إدخال الاسم والمبلغ');
       return;
     }
 
