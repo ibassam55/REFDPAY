@@ -206,6 +206,18 @@ function RafdDetails({ user }) {
   const progress = (rafd.current_amount / rafd.target_amount) * 100;
   const isOwner = rafd.creator_id === user.id;
 
+  // Get template icon
+  const getTemplateIcon = (template) => {
+    const icons = {
+      wedding: '💍',
+      trip: '✈️',
+      event: '🎉',
+      group: '👥',
+      custom: '⚙️'
+    };
+    return icons[template] || '📦';
+  };
+
   return (
     <div className="min-h-screen p-6 pb-20">
       <div className="max-w-2xl mx-auto">
