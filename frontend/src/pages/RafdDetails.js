@@ -15,6 +15,7 @@ function RafdDetails({ user }) {
   const [showShareModal, setShowShareModal] = useState(false);
   const [showManualAdd, setShowManualAdd] = useState(false);
   const [showEditContribution, setShowEditContribution] = useState(false);
+  const [showEditRafd, setShowEditRafd] = useState(false);
   const [selectedContribution, setSelectedContribution] = useState(null);
   const [contributeAmount, setContributeAmount] = useState('');
   const [anonymous, setAnonymous] = useState(false);
@@ -28,6 +29,9 @@ function RafdDetails({ user }) {
   // Edit contribution fields
   const [editName, setEditName] = useState('');
   const [editAmount, setEditAmount] = useState('');
+  
+  // Edit rafd fields
+  const [editRafdTarget, setEditRafdTarget] = useState('');
 
   useEffect(() => {
     loadData();
