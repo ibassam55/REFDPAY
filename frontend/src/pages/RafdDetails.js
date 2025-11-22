@@ -234,9 +234,14 @@ function RafdDetails({ user }) {
         {/* Rafd Card */}
         <div className="bg-white rounded-2xl shadow-xl p-8 mb-6">
           <div className="flex items-start justify-between mb-6">
-            <div>
-              <h1 className="text-3xl font-bold text-gray-800 mb-2" data-testid="rafd-name">{rafd.name}</h1>
-              <p className="text-gray-600">{rafd.purpose}</p>
+            <div className="flex-1">
+              <div className="flex items-center gap-3 mb-2">
+                {rafd.template && (
+                  <span className="text-4xl">{getTemplateIcon(rafd.template)}</span>
+                )}
+                <h1 className="text-3xl font-bold text-gray-800" data-testid="rafd-name">{rafd.name}</h1>
+              </div>
+              {rafd.purpose && <p className="text-gray-600">{rafd.purpose}</p>}
               <p className="text-sm text-gray-500 mt-2">منشئ بواسطة: {rafd.creator_name}</p>
             </div>
             <span className={`px-4 py-2 rounded-full text-sm font-semibold ${
