@@ -780,6 +780,80 @@ async def close_rafd(
     }
 
 
+class UpdateRafdRequest(BaseModel):
+    target_amount: Optional[float] = None
+    name: Optional[str] = None
+    purpose: Optional[str] = None
+    end_date: Optional[str] = None
+
+
+@api_router.patch("/rafd/{rafd_id}")
+async def update_rafd(
+    rafd_id: str,
+    request: UpdateRafdRequest,
+    authorization: str = Header(None)
+):
+    """Update rafd details (for creator only)"""
+    user = await get_user_from_token(authorization)
+    
+    rafd = await db.rafds.find_one({"id": rafd_id}, {"_id": 0})
+    if not rafd:
+        raise HTTPException(status_code=404, detail="Rafd not found")
+    
+    rafd_obj = Rafd(**rafd)
+    
+    if rafd_obj.creator_id != user.id:
+        raise HTTPException(status_code=403, detail="Only creator can update Rafd")
+    
+    # Build update data
+    update_data = {}
+    if request.target_amount is not None and request.target_amount > 0:
+        update_data['target_amount'] = request.target_amount
+        # Update status if goal reached
+        if rafd_obj.current_amount >= request.target_amount:
+            update_data['status'] = RafdStatus.completed.value
+    if request.name:
+        update_data['name'] = request.name
+    if request.purpose is not None:  # Allow empty string
+        update_data['purpose'] = request.purpose
+    if request.end_date:
+        update_data['end_date'] = request.end_date
+    
+    if update_data:
+        await db.rafds.update_one(
+            {"id": rafd_id},
+            {"$set": update_data}
+        )
+    
+    return {"success": True}
+
+
+@api_router.delete("/rafd/{rafd_id}")
+async def delete_rafd(
+    rafd_id: str,
+    authorization: str = Header(None)
+):
+    """Delete rafd completely (for creator only)"""
+    user = await get_user_from_token(authorization)
+    
+    rafd = await db.rafds.find_one({"id": rafd_id}, {"_id": 0})
+    if not rafd:
+        raise HTTPException(status_code=404, detail="Rafd not found")
+    
+    rafd_obj = Rafd(**rafd)
+    
+    if rafd_obj.creator_id != user.id:
+        raise HTTPException(status_code=403, detail="Only creator can delete Rafd")
+    
+    # Delete all contributions for this rafd
+    await db.contributions.delete_many({"rafd_id": rafd_id})
+    
+    # Delete rafd
+    await db.rafds.delete_one({"id": rafd_id})
+    
+    return {"success": True}
+
+
 # Manual Contribution Management Routes (for Rafd owners)
 class ManualContributionRequest(BaseModel):
     contributor_name: str
