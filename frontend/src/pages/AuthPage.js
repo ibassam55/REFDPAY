@@ -68,7 +68,7 @@ function AuthPage({ onLogin }) {
               className="w-32 h-32 rounded-2xl shadow-lg object-cover"
             />
           </div>
-          <h1 className="text-4xl font-bold text-emerald-900 mb-2">Rafda Pay</h1>
+          <h1 className="text-4xl font-bold text-emerald-900 mb-2">Refda Pay</h1>
           <p className="text-emerald-700">محفظتك الإلكترونية الاجتماعية</p>
         </div>
 
