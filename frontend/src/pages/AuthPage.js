@@ -61,10 +61,12 @@ function AuthPage({ onLogin }) {
       <div className="w-full max-w-md">
         {/* Logo/Brand */}
         <div className="text-center mb-8">
-          <div className="inline-block p-4 bg-emerald-600 rounded-2xl mb-4">
-            <svg className="w-12 h-12 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-            </svg>
+          <div className="inline-block mb-4">
+            <img 
+              src="/logo.jpg" 
+              alt="Rafda Pay Logo" 
+              className="w-32 h-32 rounded-2xl shadow-lg object-cover"
+            />
           </div>
           <h1 className="text-4xl font-bold text-emerald-900 mb-2">Rafda Pay</h1>
           <p className="text-emerald-700">محفظتك الإلكترونية الاجتماعية</p>
