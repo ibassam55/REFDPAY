@@ -74,7 +74,7 @@ class Rafd(BaseModel):
     creator_id: str
     creator_name: str
     name: str
-    purpose: str
+    purpose: Optional[str] = ""  # Optional field
     target_amount: float
     current_amount: float = 0.0
     status: RafdStatus = RafdStatus.active
