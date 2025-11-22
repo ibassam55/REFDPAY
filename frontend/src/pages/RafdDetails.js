@@ -708,6 +708,47 @@ function RafdDetails({ user }) {
           </div>
         </div>
       )}
+
+      {/* Edit Rafd Modal */}
+      {showEditRafd && (
+        <div className="fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50" onClick={() => setShowEditRafd(false)}>
+          <div className="bg-white rounded-2xl p-6 max-w-md w-full" onClick={(e) => e.stopPropagation()}>
+            <h2 className="text-2xl font-bold text-gray-800 mb-4">تعديل المبلغ المستهدف</h2>
+            <div className="mb-4">
+              <label className="block text-gray-700 font-medium mb-2">المبلغ الحالي</label>
+              <p className="text-xl font-bold text-gray-600">{rafd.target_amount.toFixed(2)} ريال</p>
+            </div>
+            <div className="mb-6">
+              <label className="block text-gray-700 font-medium mb-2">المبلغ الجديد</label>
+              <input
+                type="number"
+                step="0.01"
+                value={editRafdTarget}
+                onChange={(e) => setEditRafdTarget(e.target.value)}
+                placeholder="0.00"
+                className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-emerald-500 focus:outline-none text-2xl"
+                data-testid="edit-rafd-target-input"
+              />
+            </div>
+            <div className="flex gap-3">
+              <button
+                onClick={() => setShowEditRafd(false)}
+                className="flex-1 py-3 border-2 border-gray-300 rounded-xl font-semibold text-gray-700 hover:bg-gray-50 transition"
+              >
+                إلغاء
+              </button>
+              <button
+                onClick={handleEditRafd}
+                disabled={loading}
+                className="flex-1 py-3 bg-orange-600 text-white rounded-xl font-semibold hover:bg-orange-700 transition disabled:opacity-50"
+                data-testid="confirm-edit-rafd-button"
+              >
+                {loading ? '...' : 'حفظ'}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
