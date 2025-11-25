@@ -157,6 +157,7 @@ class TopUpRequest(BaseModel):
 
 class WithdrawRequest(BaseModel):
     amount: float
+    bank_account_id: str
 
 
 class SendMoneyRequest(BaseModel):
