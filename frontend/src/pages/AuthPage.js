@@ -76,9 +76,9 @@ function AuthPage({ onLogin }) {
         <div className="bg-white dark:bg-gray-800 rounded-3xl shadow-xl p-8">
           {step === 'phone' ? (
             <form onSubmit={handleSendOTP}>
-              <h2 className="text-2xl font-bold text-gray-800 mb-6 text-center">{t('login')}</h2>
+              <h2 className="text-2xl font-bold text-gray-800 dark:text-gray-100 mb-6 text-center">{t('login')}</h2>
               <div className="mb-6">
-                <label className="block text-gray-700 font-medium mb-2">
+                <label className="block text-gray-700 dark:text-gray-300 font-medium mb-2">
                   {t('phone_number')}
                 </label>
                 <input
@@ -86,7 +86,7 @@ function AuthPage({ onLogin }) {
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                   placeholder="05xxxxxxxx"
-                  className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-emerald-500 focus:outline-none transition"
+                  className="w-full px-4 py-3 border-2 border-gray-200 dark:border-gray-600 dark:bg-gray-700 dark:text-white rounded-xl focus:border-emerald-500 dark:focus:border-emerald-400 focus:outline-none transition"
                   data-testid="phone-input"
                 />
               </div>
