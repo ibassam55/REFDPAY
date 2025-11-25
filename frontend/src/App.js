@@ -64,7 +64,7 @@ function App() {
   }
 
   return (
-    <div className="App min-h-screen bg-gradient-to-br from-emerald-50 to-teal-50">
+    <div className="App min-h-screen bg-gradient-to-br from-emerald-50 to-teal-50 dark:from-gray-900 dark:to-gray-800">
       <Toaster position="top-center" richColors />
       <BrowserRouter>
         <Routes>
