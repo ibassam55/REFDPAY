@@ -102,8 +102,8 @@ function Dashboard({ user, onLogout }) {
           </div>
 
           {/* Balance Card */}
-          <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-6">
-            <p className="text-emerald-100 mb-2">{t('my_balance')}</p>
+          <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-6 dark:bg-gray-800/50">
+            <p className="text-emerald-100 dark:text-emerald-200 mb-2">{t('my_balance')}</p>
             <div className="flex items-end justify-between">
               <div>
                 <span className="text-5xl font-bold" data-testid="balance-amount">{balance.toFixed(2)}</span>
@@ -111,7 +111,7 @@ function Dashboard({ user, onLogout }) {
               </div>
               <button
                 onClick={() => setShowTopUp(true)}
-                className="bg-white text-emerald-600 px-4 py-2 rounded-lg font-semibold hover:bg-emerald-50 transition"
+                className="bg-white text-emerald-600 dark:bg-gray-700 dark:text-emerald-400 px-4 py-2 rounded-lg font-semibold hover:bg-emerald-50 dark:hover:bg-gray-600 transition"
                 data-testid="top-up-button"
               >
                 + {t('top_up')}
