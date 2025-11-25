@@ -121,6 +121,10 @@ function App() {
             path="/settings"
             element={user ? <Settings user={user} onUpdate={checkAuth} /> : <Navigate to="/auth" />}
           />
+          <Route
+            path="/withdraw"
+            element={user ? <WithdrawPage user={user} onUpdate={checkAuth} /> : <Navigate to="/auth" />}
+          />
         </Routes>
       </BrowserRouter>
     </div>
