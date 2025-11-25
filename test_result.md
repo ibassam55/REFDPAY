@@ -101,3 +101,152 @@
 #====================================================================================================
 # Testing Data - Main Agent and testing sub agent both should log testing data below this section
 #====================================================================================================
+
+user_problem_statement: |
+  إضافة ميزة "السحب من المحفظة" في تطبيق Refda Pay.
+  المتطلبات:
+  1. إدارة الحسابات البنكية في صفحة الإعدادات
+  2. إمكانية إضافة حسابات بنكية متعددة مع اختيار البنك من قائمة البنوك السعودية
+  3. تحديد حساب بنكي افتراضي للسحب السريع
+  4. صفحة سحب تسمح باختيار الحساب البنكي المحفوظ وإدخال المبلغ
+  5. زر "سحب من المحفظة" في صفحة Dashboard بجانب زر "شحن المحفظة"
+
+backend:
+  - task: "إضافة نموذج BankAccount"
+    implemented: true
+    working: "NA"
+    file: "/app/backend/server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "تم إضافة نموذج BankAccount مع الحقول: id, user_id, bank_name, account_number, account_holder_name, is_default"
+
+  - task: "إضافة endpoints لإدارة الحسابات البنكية"
+    implemented: true
+    working: "NA"
+    file: "/app/backend/server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "تم إضافة endpoints: POST /api/bank-accounts (إضافة), GET /api/bank-accounts (عرض), PATCH /api/bank-accounts/{account_id} (تحديث), DELETE /api/bank-accounts/{account_id} (حذف)"
+
+  - task: "تحديث endpoint السحب"
+    implemented: true
+    working: "NA"
+    file: "/app/backend/server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "تم تحديث POST /api/wallet/withdraw ليقبل bank_account_id بالإضافة إلى amount، مع التحقق من الحساب البنكي وتحديث الرصيد وإنشاء سجل معاملة"
+
+frontend:
+  - task: "إضافة API functions للحسابات البنكية"
+    implemented: true
+    working: "NA"
+    file: "/app/frontend/src/api.js"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "تم إضافة: addBankAccount, getBankAccounts, updateBankAccount, deleteBankAccount وتحديث withdrawWallet لتقبل bank_account_id"
+
+  - task: "تحديث صفحة Settings لإدارة الحسابات البنكية"
+    implemented: true
+    working: "NA"
+    file: "/app/frontend/src/pages/Settings.js"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "تم إضافة قسم كامل لإدارة الحسابات البنكية يتضمن: قائمة البنوك السعودية، نموذج إضافة/تعديل حساب، عرض الحسابات المحفوظة، تحديد حساب افتراضي، تعديل وحذف الحسابات"
+
+  - task: "إنشاء صفحة WithdrawPage"
+    implemented: true
+    working: "NA"
+    file: "/app/frontend/src/pages/WithdrawPage.js"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "تم إنشاء صفحة سحب كاملة تتضمن: عرض الرصيد الحالي، اختيار الحساب البنكي (auto-select للحساب الافتراضي)، إدخال المبلغ مع أزرار سريعة، عرض تفاصيل الحساب المختار، رابط لإضافة حسابات جديدة"
+
+  - task: "إضافة route للصفحة الجديدة"
+    implemented: true
+    working: "NA"
+    file: "/app/frontend/src/App.js"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "تم إضافة import لـ WithdrawPage وإضافة route جديد /withdraw"
+
+  - task: "إضافة زر السحب في Dashboard"
+    implemented: true
+    working: "NA"
+    file: "/app/frontend/src/pages/Dashboard.js"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "تم إضافة زر 'سحب' بجانب زر 'شحن المحفظة' في بطاقة الرصيد مع أيقونة وتصميم متناسق"
+
+metadata:
+  created_by: "main_agent"
+  version: "1.0"
+  test_sequence: 1
+  run_ui: false
+
+test_plan:
+  current_focus:
+    - "اختبار إضافة حساب بنكي جديد"
+    - "اختبار تحديد حساب افتراضي"
+    - "اختبار عملية السحب الكاملة"
+    - "اختبار التنقل بين الصفحات"
+  stuck_tasks: []
+  test_all: true
+  test_priority: "high_first"
+
+agent_communication:
+  - agent: "main"
+    message: |
+      تم تنفيذ ميزة السحب من المحفظة بشكل كامل:
+      
+      Backend:
+      - نموذج BankAccount جديد
+      - 4 endpoints لإدارة الحسابات البنكية (CRUD)
+      - تحديث endpoint السحب ليعمل مع الحسابات البنكية
+      
+      Frontend:
+      - قسم إدارة الحسابات البنكية في Settings
+      - صفحة WithdrawPage كاملة مع واجهة سهلة
+      - زر السحب في Dashboard
+      - دعم Dark Mode في جميع الصفحات الجديدة
+      
+      الميزات:
+      - قائمة 12 بنك سعودي
+      - عدد غير محدود من الحسابات البنكية
+      - تحديد حساب افتراضي للسحب السريع
+      - عرض تفاصيل الحساب المختار قبل السحب
+      - أزرار سريعة لإدخال المبلغ
+      - روابط سهلة بين الصفحات
+      
+      جاهز للاختبار الشامل.
