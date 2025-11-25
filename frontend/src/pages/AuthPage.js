@@ -57,7 +57,7 @@ function AuthPage({ onLogin }) {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center p-4">
+    <div className="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-emerald-50 to-teal-50 dark:from-gray-900 dark:to-gray-800">
       <div className="w-full max-w-md">
         {/* Logo/Brand */}
         <div className="text-center mb-8">
@@ -68,12 +68,12 @@ function AuthPage({ onLogin }) {
               className="w-32 h-32 rounded-2xl shadow-lg object-cover"
             />
           </div>
-          <h1 className="text-4xl font-bold text-emerald-900 mb-2">Refda Pay</h1>
-          <p className="text-emerald-700">محفظتك الإلكترونية الاجتماعية</p>
+          <h1 className="text-4xl font-bold text-emerald-900 dark:text-emerald-400 mb-2">Refda Pay</h1>
+          <p className="text-emerald-700 dark:text-emerald-300">محفظتك الإلكترونية الاجتماعية</p>
         </div>
 
         {/* Auth Card */}
-        <div className="bg-white rounded-3xl shadow-xl p-8">
+        <div className="bg-white dark:bg-gray-800 rounded-3xl shadow-xl p-8">
           {step === 'phone' ? (
             <form onSubmit={handleSendOTP}>
               <h2 className="text-2xl font-bold text-gray-800 mb-6 text-center">{t('login')}</h2>
