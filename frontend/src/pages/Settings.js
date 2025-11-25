@@ -38,6 +38,20 @@ function Settings({ user, onUpdate }) {
     'بنك الخليج الدولي'
   ];
 
+  // Load bank accounts
+  useEffect(() => {
+    loadBankAccounts();
+  }, []);
+
+  const loadBankAccounts = async () => {
+    try {
+      const response = await getBankAccounts();
+      setBankAccounts(response.data);
+    } catch (error) {
+      console.error('Error loading bank accounts:', error);
+    }
+  };
+
   const handleSave = async () => {
     setLoading(true);
     try {
@@ -56,6 +70,96 @@ function Settings({ user, onUpdate }) {
     if (window.confirm('هل أنت متأكد من تسجيل الخروج؟')) {
       removeToken();
       window.location.href = '/auth';
+    }
+  };
+
+  const resetBankForm = () => {
+    setBankForm({
+      bank_name: '',
+      account_number: '',
+      account_holder_name: '',
+      is_default: false
+    });
+    setEditingAccount(null);
+    setShowAddBankForm(false);
+  };
+
+  const handleAddBankAccount = async () => {
+    if (!bankForm.bank_name || !bankForm.account_number || !bankForm.account_holder_name) {
+      toast.error('يرجى ملء جميع الحقول');
+      return;
+    }
+
+    setLoading(true);
+    try {
+      await addBankAccount(bankForm);
+      toast.success('تم إضافة الحساب البنكي بنجاح');
+      resetBankForm();
+      loadBankAccounts();
+    } catch (error) {
+      toast.error('حدث خطأ أثناء إضافة الحساب البنكي');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleUpdateBankAccount = async () => {
+    if (!bankForm.bank_name || !bankForm.account_number || !bankForm.account_holder_name) {
+      toast.error('يرجى ملء جميع الحقول');
+      return;
+    }
+
+    setLoading(true);
+    try {
+      await updateBankAccount(editingAccount.id, bankForm);
+      toast.success('تم تحديث الحساب البنكي بنجاح');
+      resetBankForm();
+      loadBankAccounts();
+    } catch (error) {
+      toast.error('حدث خطأ أثناء تحديث الحساب البنكي');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleDeleteBankAccount = async (accountId) => {
+    if (!window.confirm('هل أنت متأكد من حذف هذا الحساب البنكي؟')) {
+      return;
+    }
+
+    setLoading(true);
+    try {
+      await deleteBankAccount(accountId);
+      toast.success('تم حذف الحساب البنكي بنجاح');
+      loadBankAccounts();
+    } catch (error) {
+      toast.error('حدث خطأ أثناء حذف الحساب البنكي');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleEditBankAccount = (account) => {
+    setBankForm({
+      bank_name: account.bank_name,
+      account_number: account.account_number,
+      account_holder_name: account.account_holder_name,
+      is_default: account.is_default
+    });
+    setEditingAccount(account);
+    setShowAddBankForm(true);
+  };
+
+  const handleSetDefaultAccount = async (accountId) => {
+    setLoading(true);
+    try {
+      await updateBankAccount(accountId, { is_default: true });
+      toast.success('تم تعيين الحساب كافتراضي');
+      loadBankAccounts();
+    } catch (error) {
+      toast.error('حدث خطأ أثناء تعيين الحساب الافتراضي');
+    } finally {
+      setLoading(false);
     }
   };
 
