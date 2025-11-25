@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import { getBalance, getTransactions, topUpWallet, getNotifications, getDashboardStats } from '@/api';
 import { toast } from 'sonner';
+import ThemeLanguageToggle from '@/components/ThemeLanguageToggle';
 
 function Dashboard({ user, onLogout }) {
   const { t } = useTranslation();
