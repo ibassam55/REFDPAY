@@ -1,7 +1,7 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
-import { updateProfile, removeToken } from '@/api';
+import { updateProfile, removeToken, getBankAccounts, addBankAccount, updateBankAccount, deleteBankAccount } from '@/api';
 import { toast } from 'sonner';
 
 function Settings({ user, onUpdate }) {
