@@ -1089,6 +1089,180 @@ async def mark_notification_read(
     return {"success": True}
 
 
+# Bank Accounts Routes
+@api_router.post("/bank-accounts")
+async def add_bank_account(
+    request: AddBankAccountRequest,
+    authorization: str = Header(None)
+):
+    """Add a new bank account"""
+    user = await get_user_from_token(authorization)
+    
+    # If this is set as default, unset all other defaults
+    if request.is_default:
+        await db.bank_accounts.update_many(
+            {"user_id": user.id},
+            {"$set": {"is_default": False}}
+        )
+    
+    bank_account = BankAccount(
+        user_id=user.id,
+        bank_name=request.bank_name,
+        account_number=request.account_number,
+        account_holder_name=request.account_holder_name,
+        is_default=request.is_default
+    )
+    
+    doc = bank_account.model_dump()
+    doc['created_at'] = doc['created_at'].isoformat()
+    await db.bank_accounts.insert_one(doc)
+    
+    return bank_account
+
+
+@api_router.get("/bank-accounts")
+async def get_bank_accounts(authorization: str = Header(None)):
+    """Get all bank accounts for user"""
+    user = await get_user_from_token(authorization)
+    
+    accounts = await db.bank_accounts.find(
+        {"user_id": user.id},
+        {"_id": 0}
+    ).sort("created_at", -1).to_list(None)
+    
+    return accounts
+
+
+@api_router.patch("/bank-accounts/{account_id}")
+async def update_bank_account(
+    account_id: str,
+    request: UpdateBankAccountRequest,
+    authorization: str = Header(None)
+):
+    """Update a bank account"""
+    user = await get_user_from_token(authorization)
+    
+    # Check if account exists and belongs to user
+    account = await db.bank_accounts.find_one(
+        {"id": account_id, "user_id": user.id},
+        {"_id": 0}
+    )
+    
+    if not account:
+        raise HTTPException(status_code=404, detail="Bank account not found")
+    
+    # If setting as default, unset all other defaults
+    if request.is_default:
+        await db.bank_accounts.update_many(
+            {"user_id": user.id},
+            {"$set": {"is_default": False}}
+        )
+    
+    # Prepare update data
+    update_data = {}
+    if request.bank_name is not None:
+        update_data["bank_name"] = request.bank_name
+    if request.account_number is not None:
+        update_data["account_number"] = request.account_number
+    if request.account_holder_name is not None:
+        update_data["account_holder_name"] = request.account_holder_name
+    if request.is_default is not None:
+        update_data["is_default"] = request.is_default
+    
+    if update_data:
+        await db.bank_accounts.update_one(
+            {"id": account_id},
+            {"$set": update_data}
+        )
+    
+    # Return updated account
+    updated_account = await db.bank_accounts.find_one(
+        {"id": account_id},
+        {"_id": 0}
+    )
+    
+    return updated_account
+
+
+@api_router.delete("/bank-accounts/{account_id}")
+async def delete_bank_account(
+    account_id: str,
+    authorization: str = Header(None)
+):
+    """Delete a bank account"""
+    user = await get_user_from_token(authorization)
+    
+    result = await db.bank_accounts.delete_one(
+        {"id": account_id, "user_id": user.id}
+    )
+    
+    if result.deleted_count == 0:
+        raise HTTPException(status_code=404, detail="Bank account not found")
+    
+    return {"success": True}
+
+
+# Wallet Withdrawal Route
+@api_router.post("/wallet/withdraw")
+async def withdraw_from_wallet(
+    request: WithdrawRequest,
+    authorization: str = Header(None)
+):
+    """Withdraw money from wallet to bank account"""
+    user = await get_user_from_token(authorization)
+    
+    # Validate amount
+    if request.amount <= 0:
+        raise HTTPException(status_code=400, detail="Amount must be greater than 0")
+    
+    if user.balance < request.amount:
+        raise HTTPException(status_code=400, detail="Insufficient balance")
+    
+    # Check if bank account exists and belongs to user
+    bank_account = await db.bank_accounts.find_one(
+        {"id": request.bank_account_id, "user_id": user.id},
+        {"_id": 0}
+    )
+    
+    if not bank_account:
+        raise HTTPException(status_code=404, detail="Bank account not found")
+    
+    # Update user balance
+    new_balance = user.balance - request.amount
+    await db.users.update_one(
+        {"id": user.id},
+        {"$set": {"balance": new_balance}}
+    )
+    
+    # Create transaction record
+    transaction = Transaction(
+        from_user_id=user.id,
+        to_user_id=None,
+        amount=request.amount,
+        type=TransactionType.withdraw,
+        reference_id=bank_account['id'],
+        description=f"سحب إلى {bank_account['bank_name']} - {bank_account['account_number']}"
+    )
+    
+    doc = transaction.model_dump()
+    doc['created_at'] = doc['created_at'].isoformat()
+    await db.transactions.insert_one(doc)
+    
+    # Create notification
+    await create_notification(
+        user.id,
+        "سحب ناجح",
+        f"تم سحب {request.amount} ريال إلى حسابك البنكي",
+        "withdrawal"
+    )
+    
+    return {
+        "success": True,
+        "new_balance": new_balance,
+        "transaction_id": transaction.id
+    }
+
+
 # Include the router in the main app
 app.include_router(api_router)
 
