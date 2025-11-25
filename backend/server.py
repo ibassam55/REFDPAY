@@ -388,43 +388,7 @@ async def topup_wallet(
     }
 
 
-@api_router.post("/wallet/withdraw")
-async def withdraw_from_wallet(
-    request: WithdrawRequest,
-    authorization: str = Header(None)
-):
-    """Withdraw from wallet (simulated)"""
-    user = await get_user_from_token(authorization)
-    
-    if request.amount <= 0:
-        raise HTTPException(status_code=400, detail="Amount must be positive")
-    
-    if user.balance < request.amount:
-        raise HTTPException(status_code=400, detail="Insufficient balance")
-    
-    # Update balance
-    new_balance = user.balance - request.amount
-    await db.users.update_one(
-        {"id": user.id},
-        {"$set": {"balance": new_balance}}
-    )
-    
-    # Create transaction
-    transaction = Transaction(
-        from_user_id=user.id,
-        amount=request.amount,
-        type=TransactionType.withdraw,
-        description="Wallet withdrawal"
-    )
-    doc = transaction.model_dump()
-    doc['created_at'] = doc['created_at'].isoformat()
-    await db.transactions.insert_one(doc)
-    
-    return {
-        "success": True,
-        "new_balance": new_balance,
-        "transaction": transaction
-    }
+# OLD WITHDRAW ENDPOINT REMOVED - REPLACED BY BANK ACCOUNT VERSION BELOW
 
 
 @api_router.get("/wallet/balance")
