@@ -123,6 +123,18 @@ class Notification(BaseModel):
     created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
 
 
+class BankAccount(BaseModel):
+    model_config = ConfigDict(extra="ignore")
+    
+    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
+    user_id: str
+    bank_name: str
+    account_number: str  # IBAN
+    account_holder_name: str
+    is_default: bool = False
+    created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+
+
 # Request/Response Models
 class SendOTPRequest(BaseModel):
     phone: str
