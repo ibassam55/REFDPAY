@@ -10,6 +10,33 @@ function Settings({ user, onUpdate }) {
   const [name, setName] = useState(user.name);
   const [language, setLanguage] = useState(user.language || 'ar');
   const [loading, setLoading] = useState(false);
+  
+  // Bank Accounts State
+  const [bankAccounts, setBankAccounts] = useState([]);
+  const [showAddBankForm, setShowAddBankForm] = useState(false);
+  const [editingAccount, setEditingAccount] = useState(null);
+  const [bankForm, setBankForm] = useState({
+    bank_name: '',
+    account_number: '',
+    account_holder_name: '',
+    is_default: false
+  });
+
+  // List of Saudi Banks
+  const saudiBanks = [
+    'مصرف الراجحي',
+    'البنك الأهلي السعودي',
+    'بنك الرياض',
+    'بنك سامبا',
+    'البنك العربي الوطني',
+    'بنك الإنماء',
+    'بنك البلاد',
+    'البنك السعودي للاستثمار',
+    'البنك السعودي الفرنسي',
+    'البنك السعودي البريطاني (ساب)',
+    'بنك الجزيرة',
+    'بنك الخليج الدولي'
+  ];
 
   const handleSave = async () => {
     setLoading(true);
