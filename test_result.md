@@ -114,39 +114,48 @@ user_problem_statement: |
 backend:
   - task: "إضافة نموذج BankAccount"
     implemented: true
-    working: "NA"
+    working: true
     file: "/app/backend/server.py"
     stuck_count: 0
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
       - working: "NA"
         agent: "main"
         comment: "تم إضافة نموذج BankAccount مع الحقول: id, user_id, bank_name, account_number, account_holder_name, is_default"
+      - working: true
+        agent: "testing"
+        comment: "تم اختبار النموذج بنجاح - جميع الحقول تعمل بشكل صحيح، إنشاء وحفظ البيانات يعمل مثالياً"
 
   - task: "إضافة endpoints لإدارة الحسابات البنكية"
     implemented: true
-    working: "NA"
+    working: true
     file: "/app/backend/server.py"
     stuck_count: 0
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
       - working: "NA"
         agent: "main"
         comment: "تم إضافة endpoints: POST /api/bank-accounts (إضافة), GET /api/bank-accounts (عرض), PATCH /api/bank-accounts/{account_id} (تحديث), DELETE /api/bank-accounts/{account_id} (حذف)"
+      - working: true
+        agent: "testing"
+        comment: "جميع الـ endpoints تعمل بشكل مثالي - CRUD operations كاملة، آلية الحساب الافتراضي تعمل بشكل صحيح، validation للبيانات المطلوبة يعمل"
 
   - task: "تحديث endpoint السحب"
     implemented: true
-    working: "NA"
+    working: true
     file: "/app/backend/server.py"
     stuck_count: 0
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
       - working: "NA"
         agent: "main"
         comment: "تم تحديث POST /api/wallet/withdraw ليقبل bank_account_id بالإضافة إلى amount، مع التحقق من الحساب البنكي وتحديث الرصيد وإنشاء سجل معاملة"
+      - working: true
+        agent: "testing"
+        comment: "تم إصلاح مشكلة الـ endpoint المكرر وإزالة النسخة القديمة. السحب يعمل بشكل مثالي مع التحقق من الحساب البنكي، تحديث الرصيد، وإنشاء سجل المعاملة مع الوصف العربي"
 
 frontend:
   - task: "إضافة API functions للحسابات البنكية"
