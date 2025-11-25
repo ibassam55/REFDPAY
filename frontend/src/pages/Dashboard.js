@@ -63,19 +63,20 @@ function Dashboard({ user, onLogout }) {
   };
 
   return (
-    <div className="min-h-screen pb-20">
+    <div className="min-h-screen pb-20 bg-gradient-to-br from-emerald-50 to-teal-50 dark:from-gray-900 dark:to-gray-800">
       {/* Header */}
-      <div className="bg-gradient-to-r from-emerald-600 to-teal-600 text-white p-6 rounded-b-3xl shadow-lg">
+      <div className="bg-gradient-to-r from-emerald-600 to-teal-600 dark:from-emerald-700 dark:to-teal-700 text-white p-6 rounded-b-3xl shadow-lg">
         <div className="max-w-6xl mx-auto">
           <div className="flex justify-between items-center mb-6">
             <div>
               <h1 className="text-2xl font-bold">{t('welcome')}, {user.name}</h1>
-              <p className="text-emerald-100">{user.phone}</p>
+              <p className="text-emerald-100 dark:text-emerald-200">{user.phone}</p>
             </div>
-            <div className="flex gap-2">
+            <div className="flex items-center gap-2">
+              <ThemeLanguageToggle />
               <Link
                 to="/notifications"
-                className="relative p-2 bg-white/20 rounded-full hover:bg-white/30 transition"
+                className="relative p-2 bg-white/20 dark:bg-gray-700 rounded-full hover:bg-white/30 dark:hover:bg-gray-600 transition"
                 data-testid="notifications-icon"
               >
                 <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -89,7 +90,7 @@ function Dashboard({ user, onLogout }) {
               </Link>
               <Link
                 to="/settings"
-                className="p-2 bg-white/20 rounded-full hover:bg-white/30 transition"
+                className="p-2 bg-white/20 dark:bg-gray-700 rounded-full hover:bg-white/30 dark:hover:bg-gray-600 transition"
                 data-testid="settings-icon"
               >
                 <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
