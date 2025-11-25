@@ -208,15 +208,18 @@ frontend:
 
   - task: "إضافة زر السحب في Dashboard"
     implemented: true
-    working: "NA"
+    working: true
     file: "/app/frontend/src/pages/Dashboard.js"
     stuck_count: 0
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
       - working: "NA"
         agent: "main"
         comment: "تم إضافة زر 'سحب' بجانب زر 'شحن المحفظة' في بطاقة الرصيد مع أيقونة وتصميم متناسق"
+      - working: true
+        agent: "main"
+        comment: "تم تحسين التصميم بناءً على ملاحظات المستخدم: نقل الأزرار إلى صفين (grid-cols-2)، تحسين الألوان لتكون واضحة في الوضع النهاري (زر السحب باللون الوردي/الأحمر على خلفية بيضاء)، تحسين التنسيق للجوال. تم الاختبار على أحجام شاشات مختلفة (375px, 390px, 414px) وكلا الوضعين النهاري والداكن"
 
 metadata:
   created_by: "main_agent"
