@@ -20,6 +20,7 @@ import ParticipatingRafds from '@/pages/ParticipatingRafds';
 import AllRafds from '@/pages/AllRafds';
 import Notifications from '@/pages/Notifications';
 import Settings from '@/pages/Settings';
+import WithdrawPage from '@/pages/WithdrawPage';
 
 function App() {
   const { i18n } = useTranslation();
