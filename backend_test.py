@@ -82,12 +82,18 @@ class BackendTester:
             self.log_result("Send OTP", False, f"Failed to send OTP: {data}")
             return False
         
-        self.log_result("Send OTP", True, "OTP sent successfully")
+        # Get the actual OTP code from response
+        if "demo_code" not in data:
+            self.log_result("Send OTP", False, "No demo_code in OTP response")
+            return False
+        
+        actual_otp = data["demo_code"]
+        self.log_result("Send OTP", True, f"OTP sent successfully, code: {actual_otp}")
         
         # Step 2: Verify OTP
         success, data, status = self.make_request("POST", "/auth/verify-otp", {
             "phone": TEST_PHONE,
-            "code": OTP_CODE,
+            "code": actual_otp,
             "name": TEST_USER_NAME
         })
         
