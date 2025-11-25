@@ -179,6 +179,20 @@ class ContributeRequest(BaseModel):
     anonymous: bool = False
 
 
+class AddBankAccountRequest(BaseModel):
+    bank_name: str
+    account_number: str
+    account_holder_name: str
+    is_default: bool = False
+
+
+class UpdateBankAccountRequest(BaseModel):
+    bank_name: Optional[str] = None
+    account_number: Optional[str] = None
+    account_holder_name: Optional[str] = None
+    is_default: Optional[bool] = None
+
+
 # Helper functions
 def generate_otp_code():
     return str(random.randint(100000, 999999))
