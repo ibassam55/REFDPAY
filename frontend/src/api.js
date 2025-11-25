@@ -37,9 +37,15 @@ export const getUserQR = () => api.get('/user/qr');
 
 // Wallet APIs
 export const topUpWallet = (amount) => api.post('/wallet/topup', { amount });
-export const withdrawWallet = (amount) => api.post('/wallet/withdraw', { amount });
+export const withdrawWallet = (amount, bank_account_id) => api.post('/wallet/withdraw', { amount, bank_account_id });
 export const getBalance = () => api.get('/wallet/balance');
 export const getTransactions = () => api.get('/wallet/transactions');
+
+// Bank Account APIs
+export const addBankAccount = (data) => api.post('/bank-accounts', data);
+export const getBankAccounts = () => api.get('/bank-accounts');
+export const updateBankAccount = (account_id, data) => api.patch(`/bank-accounts/${account_id}`, data);
+export const deleteBankAccount = (account_id) => api.delete(`/bank-accounts/${account_id}`);
 
 // Transfer APIs
 export const sendMoney = (to_phone, amount) => api.post('/transfer/send', { to_phone, amount });
