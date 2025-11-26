@@ -64,11 +64,11 @@ function AuthPage({ onLogin }) {
           <div className="inline-block mb-4">
             <img 
               src="/logo.jpg" 
-              alt="Refda Pay Logo" 
+              alt="REFDPAY Logo" 
               className="w-32 h-32 rounded-2xl shadow-lg object-cover"
             />
           </div>
-          <h1 className="text-4xl font-bold text-emerald-900 dark:text-emerald-400 mb-2">Refda Pay</h1>
+          <h1 className="text-4xl font-bold text-emerald-900 dark:text-emerald-400 mb-2">REFDPAY</h1>
           <p className="text-emerald-700 dark:text-emerald-300">محفظتك الإلكترونية الاجتماعية</p>
         </div>
 
