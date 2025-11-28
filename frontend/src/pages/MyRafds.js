@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useNavigate } from 'react-router-dom';
 import { getMyRafds } from '@/api';
+import RafdIcon from '@/components/RafdIcon';
 
 function MyRafds({ user }) {
   const { t } = useTranslation();
