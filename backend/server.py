@@ -172,6 +172,7 @@ class CreateRafdRequest(BaseModel):
     target_amount: float
     hide_contributors: bool = False
     template: Optional[str] = None
+    icon: Optional[str] = None  # Icon name from lucide-react
     end_date: str  # ISO date string (YYYY-MM-DD)
 
 
