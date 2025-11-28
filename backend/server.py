@@ -569,6 +569,7 @@ async def create_rafd(
         hide_contributors=request.hide_contributors,
         share_link=share_link,
         template=request.template,
+        icon=request.icon,
         end_date=request.end_date
     )
     
