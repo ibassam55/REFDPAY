@@ -274,8 +274,11 @@ function Dashboard({ user, onLogout }) {
 
       {/* Recent Transactions */}
       <div className="max-w-6xl mx-auto px-6 mt-6">
-        <div className="bg-white rounded-2xl p-6 shadow-md">
-          <h2 className="text-xl font-bold text-gray-800 mb-4">{t('recent_transactions')}</h2>
+        <div className="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-md">
+          <div className="flex items-center justify-between mb-4">
+            <h2 className="text-xl font-bold text-gray-800 dark:text-white">{t('recent_transactions')}</h2>
+            <span className="text-sm text-gray-500 dark:text-gray-400">آخر 5 عمليات</span>
+          </div>
           {transactions.length === 0 ? (
             <p className="text-gray-500 text-center py-8">{t('no_transactions')}</p>
           ) : (
