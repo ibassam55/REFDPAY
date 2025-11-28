@@ -4,6 +4,7 @@ import { useParams, useNavigate } from 'react-router-dom';
 import { getRafd, contributeToRafd, getRafdContributors, closeRafd, addManualContribution, updateContribution, deleteContribution, updateRafd, deleteRafd } from '@/api';
 import { toast } from 'sonner';
 import { QRCodeSVG } from 'qrcode.react';
+import RafdIcon from '@/components/RafdIcon';
 
 function RafdDetails({ user }) {
   const { t } = useTranslation();
