@@ -56,6 +56,7 @@ function CreateRafd({ user }) {
         target_amount: parseFloat(targetAmount),
         hide_contributors: hideContributors,
         template: template,
+        icon: selectedIcon,
         end_date: endDate
       });
       toast.success(t('rafd_created'));
