@@ -237,13 +237,18 @@ function RafdDetails({ user }) {
           <div className="flex items-start justify-between mb-6">
             <div className="flex-1">
               <div className="flex items-center gap-3 mb-2">
-                {rafd.template && (
+                {/* Show custom icon if selected, otherwise show template emoji */}
+                {rafd.icon ? (
+                  <div className="w-12 h-12 bg-emerald-100 dark:bg-emerald-900/30 rounded-xl flex items-center justify-center">
+                    <RafdIcon iconName={rafd.icon} className="w-7 h-7 text-emerald-600 dark:text-emerald-400" />
+                  </div>
+                ) : rafd.template && (
                   <span className="text-4xl">{getTemplateIcon(rafd.template)}</span>
                 )}
-                <h1 className="text-3xl font-bold text-gray-800" data-testid="rafd-name">{rafd.name}</h1>
+                <h1 className="text-3xl font-bold text-gray-800 dark:text-white" data-testid="rafd-name">{rafd.name}</h1>
               </div>
-              {rafd.purpose && <p className="text-gray-600">{rafd.purpose}</p>}
-              <p className="text-sm text-gray-500 mt-2">منشئ بواسطة: {rafd.creator_name}</p>
+              {rafd.purpose && <p className="text-gray-600 dark:text-gray-400">{rafd.purpose}</p>}
+              <p className="text-sm text-gray-500 dark:text-gray-400 mt-2">منشئ بواسطة: {rafd.creator_name}</p>
             </div>
             <span className={`px-4 py-2 rounded-full text-sm font-semibold ${
               rafd.status === 'active' ? 'bg-green-100 text-green-700' :
