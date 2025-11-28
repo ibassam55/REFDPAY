@@ -279,33 +279,52 @@ function Dashboard({ user, onLogout }) {
           {transactions.length === 0 ? (
             <p className="text-gray-500 text-center py-8">{t('no_transactions')}</p>
           ) : (
-            <div className="space-y-3">
+            <div className="space-y-2">
               {transactions.map((tx) => (
-                <div key={tx.id} className="flex items-center justify-between py-3 border-b last:border-0" data-testid="transaction-item">
-                  <div className="flex items-center gap-3">
-                    <div className={`w-10 h-10 rounded-full flex items-center justify-center ${
-                      tx.type === 'topup' ? 'bg-green-100' :
-                      tx.type === 'withdraw' ? 'bg-red-100' :
-                      tx.type === 'transfer' ? 'bg-blue-100' : 'bg-purple-100'
-                    }`}>
-                      <svg className={`w-5 h-5 ${
-                        tx.type === 'topup' ? 'text-green-600' :
-                        tx.type === 'withdraw' ? 'text-red-600' :
-                        tx.type === 'transfer' ? 'text-blue-600' : 'text-purple-600'
-                      }`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <div key={tx.id} className="flex items-start gap-3 p-4 bg-gray-50 dark:bg-gray-800 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-700 transition" data-testid="transaction-item">
+                  <div className={`w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0 ${
+                    tx.type === 'topup' ? 'bg-green-100 dark:bg-green-900/30' :
+                    tx.type === 'withdraw' ? 'bg-red-100 dark:bg-red-900/30' :
+                    tx.type === 'transfer' ? 'bg-blue-100 dark:bg-blue-900/30' : 'bg-purple-100 dark:bg-purple-900/30'
+                  }`}>
+                    <svg className={`w-6 h-6 ${
+                      tx.type === 'topup' ? 'text-green-600 dark:text-green-400' :
+                      tx.type === 'withdraw' ? 'text-red-600 dark:text-red-400' :
+                      tx.type === 'transfer' ? 'text-blue-600 dark:text-blue-400' : 'text-purple-600 dark:text-purple-400'
+                    }`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      {tx.type === 'topup' ? (
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
-                      </svg>
-                    </div>
-                    <div>
-                      <p className="font-medium text-gray-800">{tx.description}</p>
-                      <p className="text-sm text-gray-500">{new Date(tx.created_at).toLocaleDateString('ar')}</p>
+                      ) : tx.type === 'withdraw' ? (
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z" />
+                      ) : tx.type === 'transfer' ? (
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" />
+                      ) : (
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                      )}
+                    </svg>
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    {/* السطر الأول: مسمى العملية */}
+                    <p className="font-semibold text-gray-800 dark:text-white text-base leading-tight mb-1 line-clamp-2">
+                      {tx.description}
+                    </p>
+                    {/* السطر الثاني: المبلغ والتاريخ */}
+                    <div className="flex items-center justify-between gap-2 mt-2">
+                      <span className={`font-bold text-lg ${
+                        tx.from_user_id === user.id ? 'text-red-600 dark:text-red-400' : 'text-green-600 dark:text-green-400'
+                      }`}>
+                        {tx.from_user_id === user.id ? '-' : '+'}{tx.amount.toFixed(2)} {t('sar')}
+                      </span>
+                      <span className="text-xs text-gray-500 dark:text-gray-400 whitespace-nowrap">
+                        {new Date(tx.created_at).toLocaleDateString('ar-SA', { 
+                          month: 'short', 
+                          day: 'numeric',
+                          hour: '2-digit',
+                          minute: '2-digit'
+                        })}
+                      </span>
                     </div>
                   </div>
-                  <span className={`font-bold ${
-                    tx.from_user_id === user.id ? 'text-red-600' : 'text-green-600'
-                  }`}>
-                    {tx.from_user_id === user.id ? '-' : '+'}{tx.amount} {t('sar')}
-                  </span>
                 </div>
               ))}
             </div>
