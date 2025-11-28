@@ -129,8 +129,38 @@ function CreateRafd({ user }) {
               />
             </div>
 
+            {/* Icon Selection */}
             <div className="mb-4">
-              <label className="block text-gray-700 font-medium mb-2">
+              <label className="block text-gray-700 dark:text-gray-300 font-medium mb-2">
+                أيقونة المحفظة (اختياري)
+              </label>
+              <button
+                type="button"
+                onClick={() => setShowIconPicker(!showIconPicker)}
+                className="w-full px-4 py-3 border-2 border-gray-200 dark:border-gray-600 rounded-xl hover:border-emerald-500 transition flex items-center justify-between dark:bg-gray-700 dark:text-white"
+              >
+                <span className="text-gray-600 dark:text-gray-400">
+                  {selectedIcon ? `تم اختيار: ${selectedIcon}` : 'اضغط لاختيار أيقونة'}
+                </span>
+                <svg className={`w-5 h-5 transition-transform ${showIconPicker ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                </svg>
+              </button>
+              {showIconPicker && (
+                <div className="mt-3">
+                  <IconPicker
+                    selectedIcon={selectedIcon}
+                    onSelectIcon={(icon) => {
+                      setSelectedIcon(icon);
+                      setShowIconPicker(false);
+                    }}
+                  />
+                </div>
+              )}
+            </div>
+
+            <div className="mb-4">
+              <label className="block text-gray-700 dark:text-gray-300 font-medium mb-2">
                 <span className="text-red-600">*</span> تاريخ إغلاق الرفدة
               </label>
               <input
@@ -138,11 +168,11 @@ function CreateRafd({ user }) {
                 value={endDate}
                 onChange={(e) => setEndDate(e.target.value)}
                 min={new Date().toISOString().split('T')[0]}
-                className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-emerald-500 focus:outline-none"
+                className="w-full px-4 py-3 border-2 border-gray-200 dark:border-gray-600 rounded-xl focus:border-emerald-500 focus:outline-none dark:bg-gray-700 dark:text-white"
                 data-testid="rafd-end-date-input"
                 required
               />
-              <p className="text-sm text-gray-500 mt-2">حدد آخر يوم لاستقبال المساهمات</p>
+              <p className="text-sm text-gray-500 dark:text-gray-400 mt-2">حدد آخر يوم لاستقبال المساهمات</p>
             </div>
 
             <div className="mb-6">
@@ -154,7 +184,7 @@ function CreateRafd({ user }) {
                   className="w-5 h-5 text-emerald-600 rounded focus:ring-emerald-500"
                   data-testid="hide-contributors-checkbox"
                 />
-                <span className="text-gray-700">{t('hide_contributors')}</span>
+                <span className="text-gray-700 dark:text-gray-300">{t('hide_contributors')}</span>
               </label>
             </div>
 
