@@ -81,9 +81,16 @@ function MyRafds({ user }) {
                   data-testid="rafd-card"
                 >
                   <div className="flex items-start justify-between mb-4">
-                    <div>
-                      <h3 className="text-xl font-bold text-gray-800 mb-1">{rafd.name}</h3>
-                      <p className="text-gray-600 text-sm line-clamp-2">{rafd.purpose}</p>
+                    <div className="flex items-start gap-3 flex-1">
+                      {rafd.icon && (
+                        <div className="w-10 h-10 bg-emerald-100 dark:bg-emerald-900/30 rounded-lg flex items-center justify-center flex-shrink-0">
+                          <RafdIcon iconName={rafd.icon} className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
+                        </div>
+                      )}
+                      <div className="flex-1">
+                        <h3 className="text-xl font-bold text-gray-800 dark:text-white mb-1">{rafd.name}</h3>
+                        <p className="text-gray-600 dark:text-gray-400 text-sm line-clamp-2">{rafd.purpose}</p>
+                      </div>
                     </div>
                     <span className={`px-3 py-1 rounded-full text-xs font-semibold ${
                       rafd.status === 'active' ? 'bg-green-100 text-green-700' :
