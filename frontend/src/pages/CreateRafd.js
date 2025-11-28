@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { createRafd } from '@/api';
 import { toast } from 'sonner';
+import IconPicker from '@/components/IconPicker';
 
 function CreateRafd({ user }) {
   const { t } = useTranslation();
@@ -15,6 +16,8 @@ function CreateRafd({ user }) {
   const [targetAmount, setTargetAmount] = useState('');
   const [endDate, setEndDate] = useState('');
   const [hideContributors, setHideContributors] = useState(false);
+  const [selectedIcon, setSelectedIcon] = useState(null);
+  const [showIconPicker, setShowIconPicker] = useState(false);
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
