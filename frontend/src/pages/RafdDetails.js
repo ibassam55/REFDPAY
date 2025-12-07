@@ -199,7 +199,7 @@ function RafdDetails({ user }) {
   if (!rafd) {
     return (
       <div className="min-h-screen flex items-center justify-center">
-        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-emerald-600"></div>
+        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-brand-primary"></div>
       </div>
     );
   }
@@ -224,7 +224,7 @@ function RafdDetails({ user }) {
       <div className="max-w-2xl mx-auto">
         <button
           onClick={() => navigate('/my-rafds')}
-          className="text-emerald-600 mb-6 flex items-center gap-2 hover:text-emerald-700"
+          className="text-brand-primary mb-6 flex items-center gap-2 hover:text-brand-dark"
         >
           <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
@@ -239,8 +239,8 @@ function RafdDetails({ user }) {
               <div className="flex items-center gap-3 mb-2">
                 {/* Show custom icon if selected, otherwise show template emoji */}
                 {rafd.icon ? (
-                  <div className="w-12 h-12 bg-emerald-100 dark:bg-emerald-900/30 rounded-xl flex items-center justify-center">
-                    <RafdIcon iconName={rafd.icon} className="w-7 h-7 text-emerald-600 dark:text-emerald-400" />
+                  <div className="w-12 h-12 bg-brand-light/20 dark:bg-emerald-900/30 rounded-xl flex items-center justify-center">
+                    <RafdIcon iconName={rafd.icon} className="w-7 h-7 text-brand-primary dark:text-brand-light" />
                   </div>
                 ) : rafd.template && (
                   <span className="text-4xl">{getTemplateIcon(rafd.template)}</span>
@@ -267,13 +267,13 @@ function RafdDetails({ user }) {
             </div>
             <div className="w-full bg-gray-200 rounded-full h-4 overflow-hidden">
               <div
-                className="bg-gradient-to-r from-emerald-500 to-teal-500 h-4 rounded-full transition-all duration-500"
+                className="bg-gradient-to-r from-brand-primary to-brand-light/100 h-4 rounded-full transition-all duration-500"
                 style={{ width: `${Math.min(progress, 100)}%` }}
                 data-testid="progress-bar"
               ></div>
             </div>
             <div className="flex justify-between mt-2">
-              <span className="text-2xl font-bold text-emerald-600" data-testid="current-amount">{rafd.current_amount.toFixed(2)} {t('sar')}</span>
+              <span className="text-2xl font-bold text-brand-primary" data-testid="current-amount">{rafd.current_amount.toFixed(2)} {t('sar')}</span>
               <span className="text-lg text-gray-600" data-testid="target-amount">{rafd.target_amount.toFixed(2)} {t('sar')}</span>
             </div>
           </div>
@@ -355,7 +355,7 @@ function RafdDetails({ user }) {
             {!isOwner && rafd.status === 'active' && (
               <button
                 onClick={() => setShowContribute(true)}
-                className="col-span-2 bg-emerald-600 text-white py-3 rounded-xl font-semibold hover:bg-emerald-700 transition"
+                className="col-span-2 bg-brand-primary text-white py-3 rounded-xl font-semibold hover:bg-brand-dark transition"
                 data-testid="contribute-button"
               >
                 {t('contribute')}
@@ -395,7 +395,7 @@ function RafdDetails({ user }) {
                 <button
                   onClick={handleClose}
                   disabled={loading}
-                  className="bg-teal-600 text-white py-3 rounded-xl font-semibold hover:bg-teal-700 transition disabled:opacity-50"
+                  className="bg-brand-primary-light text-white py-3 rounded-xl font-semibold hover:bg-teal-700 transition disabled:opacity-50"
                   data-testid="close-rafd-button"
                 >
                   <span className="flex items-center justify-center gap-2">
@@ -465,7 +465,7 @@ function RafdDetails({ user }) {
                     </div>
                   </div>
                   <div className="flex items-center gap-3">
-                    <span className="font-bold text-emerald-600">{contrib.amount.toFixed(2)} {t('sar')}</span>
+                    <span className="font-bold text-brand-primary">{contrib.amount.toFixed(2)} {t('sar')}</span>
                     {isOwner && (
                       <div className="flex gap-2">
                         <button
@@ -544,7 +544,7 @@ function RafdDetails({ user }) {
                     navigator.clipboard.writeText(`${window.location.origin}/rafd/${rafd.id}`);
                     toast.success('تم نسخ الرابط!');
                   }}
-                  className="px-4 py-3 bg-emerald-600 text-white rounded-xl hover:bg-emerald-700 transition"
+                  className="px-4 py-3 bg-brand-primary text-white rounded-xl hover:bg-brand-dark transition"
                   data-testid="copy-link-button"
                 >
                   <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -572,7 +572,7 @@ function RafdDetails({ user }) {
                 value={contributeAmount}
                 onChange={(e) => setContributeAmount(e.target.value)}
                 placeholder="0.00"
-                className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-emerald-500 focus:outline-none text-2xl"
+                className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-brand-primary focus:outline-none text-2xl"
                 data-testid="contribute-amount-input"
               />
             </div>
@@ -582,7 +582,7 @@ function RafdDetails({ user }) {
                   type="checkbox"
                   checked={anonymous}
                   onChange={(e) => setAnonymous(e.target.checked)}
-                  className="w-5 h-5 text-emerald-600 rounded focus:ring-emerald-500"
+                  className="w-5 h-5 text-brand-primary rounded focus:ring-brand-primary"
                   data-testid="anonymous-checkbox"
                 />
                 <span className="text-gray-700">{t('anonymous')}</span>
@@ -598,7 +598,7 @@ function RafdDetails({ user }) {
               <button
                 onClick={handleContribute}
                 disabled={loading}
-                className="flex-1 py-3 bg-emerald-600 text-white rounded-xl font-semibold hover:bg-emerald-700 transition disabled:opacity-50"
+                className="flex-1 py-3 bg-brand-primary text-white rounded-xl font-semibold hover:bg-brand-dark transition disabled:opacity-50"
                 data-testid="confirm-contribute-button"
               >
                 {loading ? '...' : t('confirm')}
@@ -620,7 +620,7 @@ function RafdDetails({ user }) {
                 value={manualName}
                 onChange={(e) => setManualName(e.target.value)}
                 placeholder="أحمد محمد"
-                className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-emerald-500 focus:outline-none"
+                className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-brand-primary focus:outline-none"
                 data-testid="manual-name-input"
               />
             </div>
@@ -632,7 +632,7 @@ function RafdDetails({ user }) {
                 value={manualAmount}
                 onChange={(e) => setManualAmount(e.target.value)}
                 placeholder="0.00"
-                className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-emerald-500 focus:outline-none text-2xl"
+                className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-brand-primary focus:outline-none text-2xl"
                 data-testid="manual-amount-input"
               />
             </div>
@@ -643,7 +643,7 @@ function RafdDetails({ user }) {
                 onChange={(e) => setManualNote(e.target.value)}
                 placeholder="ملاحظة..."
                 rows={2}
-                className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-emerald-500 focus:outline-none"
+                className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-brand-primary focus:outline-none"
                 data-testid="manual-note-input"
               />
             </div>
@@ -679,7 +679,7 @@ function RafdDetails({ user }) {
                 value={editName}
                 onChange={(e) => setEditName(e.target.value)}
                 placeholder="اسم جديد"
-                className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-emerald-500 focus:outline-none"
+                className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-brand-primary focus:outline-none"
                 data-testid="edit-name-input"
               />
             </div>
@@ -691,7 +691,7 @@ function RafdDetails({ user }) {
                 value={editAmount}
                 onChange={(e) => setEditAmount(e.target.value)}
                 placeholder="0.00"
-                className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-emerald-500 focus:outline-none text-2xl"
+                className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-brand-primary focus:outline-none text-2xl"
                 data-testid="edit-amount-input"
               />
             </div>
@@ -732,7 +732,7 @@ function RafdDetails({ user }) {
                 value={editRafdTarget}
                 onChange={(e) => setEditRafdTarget(e.target.value)}
                 placeholder="0.00"
-                className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-emerald-500 focus:outline-none text-2xl"
+                className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-brand-primary focus:outline-none text-2xl"
                 data-testid="edit-rafd-target-input"
               />
             </div>

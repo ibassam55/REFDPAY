@@ -43,7 +43,7 @@ function AllRafds({ user }) {
       <div className="max-w-6xl mx-auto">
         <button
           onClick={() => navigate('/')}
-          className="text-emerald-600 mb-6 flex items-center gap-2 hover:text-emerald-700"
+          className="text-brand-primary mb-6 flex items-center gap-2 hover:text-brand-dark"
         >
           <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
@@ -140,7 +140,7 @@ function AllRafds({ user }) {
                       <div className="flex items-center gap-2 mb-1">
                         <h3 className="text-xl font-bold text-gray-800">{rafd.name}</h3>
                         {isManaged && (
-                          <span className="px-2 py-1 bg-emerald-100 text-emerald-700 text-xs rounded-full font-semibold">
+                          <span className="px-2 py-1 bg-brand-light/20 text-brand-dark text-xs rounded-full font-semibold">
                             مدير
                           </span>
                         )}
@@ -164,7 +164,7 @@ function AllRafds({ user }) {
                       <div
                         className={`h-3 rounded-full transition-all ${
                           isManaged 
-                            ? 'bg-gradient-to-r from-emerald-500 to-teal-500'
+                            ? 'bg-gradient-to-r from-brand-primary to-brand-light/100'
                             : 'bg-gradient-to-r from-purple-500 to-indigo-500'
                         }`}
                         style={{ width: `${Math.min(progress, 100)}%` }}
@@ -174,7 +174,7 @@ function AllRafds({ user }) {
 
                   <div className="flex justify-between items-center">
                     <div>
-                      <span className={`text-2xl font-bold ${isManaged ? 'text-emerald-600' : 'text-purple-600'}`}>
+                      <span className={`text-2xl font-bold ${isManaged ? 'text-brand-primary' : 'text-purple-600'}`}>
                         {rafd.current_amount.toFixed(2)}
                       </span>
                       <span className="text-gray-600 text-sm"> / {rafd.target_amount.toFixed(2)} {t('sar')}</span>

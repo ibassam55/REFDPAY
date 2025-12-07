@@ -60,7 +60,7 @@ function ManagedRafds({ user }) {
       <div className="max-w-6xl mx-auto">
         <button
           onClick={() => navigate('/')}
-          className="text-emerald-600 mb-6 flex items-center gap-2 hover:text-emerald-700"
+          className="text-brand-primary mb-6 flex items-center gap-2 hover:text-brand-dark"
         >
           <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
@@ -69,17 +69,17 @@ function ManagedRafds({ user }) {
         </button>
 
         {/* Header */}
-        <div className="bg-gradient-to-r from-emerald-600 to-teal-600 text-white rounded-3xl p-8 mb-6 shadow-xl">
+        <div className="bg-gradient-to-r from-brand-primary to-brand-primary-light text-white rounded-3xl p-8 mb-6 shadow-xl">
           <h1 className="text-4xl font-bold mb-2">الرفدات المدارة</h1>
-          <p className="text-emerald-100 mb-4">الرفدات التي قمت بإنشائها وإدارتها</p>
+          <p className="text-brand-light/20 mb-4">الرفدات التي قمت بإنشائها وإدارتها</p>
           <div className="flex items-center gap-4">
             <div>
-              <p className="text-sm text-emerald-100">إجمالي الرصيد</p>
+              <p className="text-sm text-brand-light/20">إجمالي الرصيد</p>
               <p className="text-3xl font-bold">{totalBalance.toFixed(2)} {t('sar')}</p>
             </div>
             <div className="h-12 w-px bg-white/30"></div>
             <div>
-              <p className="text-sm text-emerald-100">عدد الرفدات</p>
+              <p className="text-sm text-brand-light/20">عدد الرفدات</p>
               <p className="text-3xl font-bold">{rafds.length}</p>
             </div>
           </div>
@@ -89,7 +89,7 @@ function ManagedRafds({ user }) {
         <div className="flex gap-4 mb-6">
           <Link
             to="/wallet-templates"
-            className="flex-1 bg-emerald-600 text-white py-4 rounded-xl font-semibold hover:bg-emerald-700 transition text-center"
+            className="flex-1 bg-brand-primary text-white py-4 rounded-xl font-semibold hover:bg-brand-dark transition text-center"
             data-testid="create-new-rafd-button"
           >
             + إنشاء رفدة جديدة
@@ -98,7 +98,7 @@ function ManagedRafds({ user }) {
 
         {loading ? (
           <div className="flex justify-center py-12">
-            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-emerald-600"></div>
+            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-brand-primary"></div>
           </div>
         ) : rafds.length === 0 ? (
           <div className="bg-white rounded-2xl shadow-md p-12 text-center">
@@ -111,7 +111,7 @@ function ManagedRafds({ user }) {
             <p className="text-gray-500 mb-6">ابدأ بإنشاء رفدتك الأولى</p>
             <Link
               to="/wallet-templates"
-              className="inline-block bg-emerald-600 text-white px-8 py-3 rounded-xl font-semibold hover:bg-emerald-700 transition"
+              className="inline-block bg-brand-primary text-white px-8 py-3 rounded-xl font-semibold hover:bg-brand-dark transition"
             >
               {t('create_rafd')}
             </Link>
@@ -144,7 +144,7 @@ function ManagedRafds({ user }) {
                   <div className="mb-4">
                     <div className="w-full bg-gray-200 rounded-full h-3 overflow-hidden">
                       <div
-                        className="bg-gradient-to-r from-emerald-500 to-teal-500 h-3 rounded-full transition-all"
+                        className="bg-gradient-to-r from-brand-primary to-brand-light/100 h-3 rounded-full transition-all"
                         style={{ width: `${Math.min(progress, 100)}%` }}
                       ></div>
                     </div>
@@ -152,7 +152,7 @@ function ManagedRafds({ user }) {
 
                   <div className="flex justify-between items-center mb-4">
                     <div>
-                      <span className="text-2xl font-bold text-emerald-600">{rafd.current_amount.toFixed(2)}</span>
+                      <span className="text-2xl font-bold text-brand-primary">{rafd.current_amount.toFixed(2)}</span>
                       <span className="text-gray-600 text-sm"> / {rafd.target_amount.toFixed(2)} {t('sar')}</span>
                     </div>
                     <span className="text-sm font-semibold text-gray-700">{progress.toFixed(0)}%</span>
@@ -198,7 +198,7 @@ function ManagedRafds({ user }) {
                 value={topUpAmount}
                 onChange={(e) => setTopUpAmount(e.target.value)}
                 placeholder="0.00"
-                className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-emerald-500 focus:outline-none text-2xl"
+                className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-brand-primary focus:outline-none text-2xl"
                 data-testid="topup-amount-input"
               />
               <p className="text-sm text-gray-500 mt-2">رصيدك الحالي: {user.balance?.toFixed(2) || '0.00'} ريال</p>
@@ -213,7 +213,7 @@ function ManagedRafds({ user }) {
               <button
                 onClick={handleTopUp}
                 disabled={loading}
-                className="flex-1 py-3 bg-emerald-600 text-white rounded-xl font-semibold hover:bg-emerald-700 transition disabled:opacity-50"
+                className="flex-1 py-3 bg-brand-primary text-white rounded-xl font-semibold hover:bg-brand-dark transition disabled:opacity-50"
                 data-testid="confirm-topup-button"
               >
                 {loading ? '...' : 'تأكيد'}

@@ -70,7 +70,7 @@ function WithdrawPage({ user, onUpdate }) {
       <div className="max-w-md mx-auto">
         <button
           onClick={() => navigate('/')}
-          className="text-emerald-600 dark:text-emerald-400 mb-6 flex items-center gap-2 hover:text-emerald-700 dark:hover:text-emerald-300"
+          className="text-brand-primary dark:text-brand-light mb-6 flex items-center gap-2 hover:text-brand-dark dark:hover:text-brand-light/60"
         >
           <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
@@ -82,8 +82,8 @@ function WithdrawPage({ user, onUpdate }) {
         <p className="text-gray-600 dark:text-gray-400 mb-6">قم بسحب أموالك إلى حسابك البنكي</p>
 
         {/* Balance Card */}
-        <div className="bg-gradient-to-br from-emerald-500 to-emerald-600 rounded-2xl shadow-xl p-6 mb-6 text-white">
-          <p className="text-emerald-100 mb-2">الرصيد الحالي</p>
+        <div className="bg-gradient-to-br from-brand-primary to-brand-primary rounded-2xl shadow-xl p-6 mb-6 text-white">
+          <p className="text-brand-light/20 mb-2">الرصيد الحالي</p>
           <p className="text-4xl font-bold">{user.balance.toFixed(2)} ريال</p>
         </div>
 
@@ -103,7 +103,7 @@ function WithdrawPage({ user, onUpdate }) {
                 <p className="text-gray-600 dark:text-gray-400 mb-3">لم تقم بإضافة أي حساب بنكي بعد</p>
                 <button
                   onClick={() => navigate('/settings')}
-                  className="bg-emerald-600 text-white px-4 py-2 rounded-lg font-semibold hover:bg-emerald-700 transition"
+                  className="bg-brand-primary text-white px-4 py-2 rounded-lg font-semibold hover:bg-brand-dark transition"
                 >
                   إضافة حساب بنكي
                 </button>
@@ -113,7 +113,7 @@ function WithdrawPage({ user, onUpdate }) {
                 <select
                   value={selectedAccount}
                   onChange={(e) => setSelectedAccount(e.target.value)}
-                  className="w-full px-4 py-3 border-2 border-gray-200 dark:border-gray-600 rounded-xl focus:border-emerald-500 focus:outline-none dark:bg-gray-700 dark:text-white mb-3"
+                  className="w-full px-4 py-3 border-2 border-gray-200 dark:border-gray-600 rounded-xl focus:border-brand-primary focus:outline-none dark:bg-gray-700 dark:text-white mb-3"
                 >
                   {bankAccounts.map(account => (
                     <option key={account.id} value={account.id}>
@@ -125,9 +125,9 @@ function WithdrawPage({ user, onUpdate }) {
 
                 {/* Selected Account Details */}
                 {selectedBankAccount && (
-                  <div className="p-4 bg-emerald-50 dark:bg-emerald-900/20 border-2 border-emerald-200 dark:border-emerald-700 rounded-xl">
+                  <div className="p-4 bg-brand-bg dark:bg-emerald-900/20 border-2 border-brand-light/40 dark:border-brand-dark rounded-xl">
                     <div className="flex items-center gap-2 mb-2">
-                      <svg className="w-5 h-5 text-emerald-600 dark:text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <svg className="w-5 h-5 text-brand-primary dark:text-brand-light" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" />
                       </svg>
                       <h3 className="font-bold text-gray-800 dark:text-white">{selectedBankAccount.bank_name}</h3>
@@ -139,7 +139,7 @@ function WithdrawPage({ user, onUpdate }) {
 
                 <button
                   onClick={() => navigate('/settings')}
-                  className="mt-3 text-emerald-600 dark:text-emerald-400 text-sm font-medium hover:underline flex items-center gap-1"
+                  className="mt-3 text-brand-primary dark:text-brand-light text-sm font-medium hover:underline flex items-center gap-1"
                 >
                   <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
@@ -163,7 +163,7 @@ function WithdrawPage({ user, onUpdate }) {
                     value={amount}
                     onChange={(e) => setAmount(e.target.value)}
                     placeholder="0.00"
-                    className="w-full px-4 py-3 border-2 border-gray-200 dark:border-gray-600 rounded-xl focus:border-emerald-500 focus:outline-none text-lg dark:bg-gray-700 dark:text-white"
+                    className="w-full px-4 py-3 border-2 border-gray-200 dark:border-gray-600 rounded-xl focus:border-brand-primary focus:outline-none text-lg dark:bg-gray-700 dark:text-white"
                     min="0"
                     step="0.01"
                   />
@@ -177,7 +177,7 @@ function WithdrawPage({ user, onUpdate }) {
                   <button
                     key={val}
                     onClick={() => setAmount(val.toString())}
-                    className="py-2 px-3 bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded-lg font-semibold hover:bg-emerald-100 dark:hover:bg-emerald-900/30 hover:text-emerald-700 dark:hover:text-emerald-400 transition text-sm"
+                    className="py-2 px-3 bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded-lg font-semibold hover:bg-brand-light/20 dark:hover:bg-emerald-900/30 hover:text-brand-dark dark:hover:text-brand-light transition text-sm"
                   >
                     {val === user.balance ? 'الكل' : val}
                   </button>
@@ -188,7 +188,7 @@ function WithdrawPage({ user, onUpdate }) {
               <button
                 onClick={handleWithdraw}
                 disabled={loading || !amount || !selectedAccount || parseFloat(amount) <= 0}
-                className="w-full bg-emerald-600 text-white py-4 rounded-xl font-semibold hover:bg-emerald-700 transition disabled:opacity-50 disabled:cursor-not-allowed"
+                className="w-full bg-brand-primary text-white py-4 rounded-xl font-semibold hover:bg-brand-dark transition disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {loading ? 'جاري السحب...' : 'تأكيد السحب'}
               </button>

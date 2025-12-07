@@ -40,7 +40,7 @@ function Notifications({ user }) {
       <div className="max-w-2xl mx-auto">
         <button
           onClick={() => navigate('/')}
-          className="text-emerald-600 mb-6 flex items-center gap-2 hover:text-emerald-700"
+          className="text-brand-primary mb-6 flex items-center gap-2 hover:text-brand-dark"
         >
           <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
@@ -52,7 +52,7 @@ function Notifications({ user }) {
 
         {loading ? (
           <div className="flex justify-center py-12">
-            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-emerald-600"></div>
+            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-brand-primary"></div>
           </div>
         ) : notifications.length === 0 ? (
           <div className="bg-white rounded-2xl shadow-md p-12 text-center">
@@ -70,7 +70,7 @@ function Notifications({ user }) {
               <div
                 key={notif.id}
                 className={`bg-white rounded-2xl shadow-md p-6 transition ${
-                  !notif.read ? 'border-l-4 border-emerald-500' : ''
+                  !notif.read ? 'border-l-4 border-brand-primary' : ''
                 }`}
                 data-testid="notification-item"
               >
@@ -85,7 +85,7 @@ function Notifications({ user }) {
                   {!notif.read && (
                     <button
                       onClick={() => handleMarkRead(notif.id)}
-                      className="text-emerald-600 hover:text-emerald-700 text-sm font-medium"
+                      className="text-brand-primary hover:text-brand-dark text-sm font-medium"
                       data-testid="mark-read-button"
                     >
                       {t('mark_as_read')}

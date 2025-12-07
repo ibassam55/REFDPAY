@@ -168,7 +168,7 @@ function Settings({ user, onUpdate }) {
       <div className="max-w-md mx-auto">
         <button
           onClick={() => navigate('/')}
-          className="text-emerald-600 mb-6 flex items-center gap-2 hover:text-emerald-700"
+          className="text-brand-primary mb-6 flex items-center gap-2 hover:text-brand-dark"
         >
           <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
@@ -188,7 +188,7 @@ function Settings({ user, onUpdate }) {
               type="text"
               value={name}
               onChange={(e) => setName(e.target.value)}
-              className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-emerald-500 focus:outline-none"
+              className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-brand-primary focus:outline-none"
               data-testid="name-input"
             />
           </div>
@@ -212,7 +212,7 @@ function Settings({ user, onUpdate }) {
                 onClick={() => setLanguage('ar')}
                 className={`py-3 rounded-xl font-semibold transition ${
                   language === 'ar'
-                    ? 'bg-emerald-600 text-white'
+                    ? 'bg-brand-primary text-white'
                     : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
                 }`}
                 data-testid="arabic-button"
@@ -223,7 +223,7 @@ function Settings({ user, onUpdate }) {
                 onClick={() => setLanguage('en')}
                 className={`py-3 rounded-xl font-semibold transition ${
                   language === 'en'
-                    ? 'bg-emerald-600 text-white'
+                    ? 'bg-brand-primary text-white'
                     : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
                 }`}
                 data-testid="english-button"
@@ -236,7 +236,7 @@ function Settings({ user, onUpdate }) {
           <button
             onClick={handleSave}
             disabled={loading}
-            className="w-full bg-emerald-600 text-white py-3 rounded-xl font-semibold hover:bg-emerald-700 transition disabled:opacity-50"
+            className="w-full bg-brand-primary text-white py-3 rounded-xl font-semibold hover:bg-brand-dark transition disabled:opacity-50"
             data-testid="save-button"
           >
             {loading ? '...' : t('save')}
@@ -249,7 +249,7 @@ function Settings({ user, onUpdate }) {
             <h2 className="text-xl font-bold text-gray-800 dark:text-white">الحسابات البنكية</h2>
             <button
               onClick={() => setShowAddBankForm(!showAddBankForm)}
-              className="bg-emerald-600 text-white px-4 py-2 rounded-lg font-semibold hover:bg-emerald-700 transition flex items-center gap-2"
+              className="bg-brand-primary text-white px-4 py-2 rounded-lg font-semibold hover:bg-brand-dark transition flex items-center gap-2"
             >
               <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
@@ -260,7 +260,7 @@ function Settings({ user, onUpdate }) {
 
           {/* Add/Edit Bank Account Form */}
           {showAddBankForm && (
-            <div className="mb-6 p-4 border-2 border-emerald-200 dark:border-emerald-700 rounded-xl bg-emerald-50 dark:bg-gray-700">
+            <div className="mb-6 p-4 border-2 border-brand-light/40 dark:border-brand-dark rounded-xl bg-brand-bg dark:bg-gray-700">
               <h3 className="text-lg font-bold text-gray-800 dark:text-white mb-4">
                 {editingAccount ? 'تعديل الحساب البنكي' : 'إضافة حساب بنكي جديد'}
               </h3>
@@ -271,7 +271,7 @@ function Settings({ user, onUpdate }) {
                 <select
                   value={bankForm.bank_name}
                   onChange={(e) => setBankForm({ ...bankForm, bank_name: e.target.value })}
-                  className="w-full px-4 py-3 border-2 border-gray-200 dark:border-gray-600 rounded-xl focus:border-emerald-500 focus:outline-none dark:bg-gray-800 dark:text-white"
+                  className="w-full px-4 py-3 border-2 border-gray-200 dark:border-gray-600 rounded-xl focus:border-brand-primary focus:outline-none dark:bg-gray-800 dark:text-white"
                 >
                   <option value="">اختر البنك</option>
                   {saudiBanks.map(bank => (
@@ -288,7 +288,7 @@ function Settings({ user, onUpdate }) {
                   value={bankForm.account_number}
                   onChange={(e) => setBankForm({ ...bankForm, account_number: e.target.value })}
                   placeholder="SA00 0000 0000 0000 0000 0000"
-                  className="w-full px-4 py-3 border-2 border-gray-200 dark:border-gray-600 rounded-xl focus:border-emerald-500 focus:outline-none dark:bg-gray-800 dark:text-white"
+                  className="w-full px-4 py-3 border-2 border-gray-200 dark:border-gray-600 rounded-xl focus:border-brand-primary focus:outline-none dark:bg-gray-800 dark:text-white"
                 />
               </div>
 
@@ -300,7 +300,7 @@ function Settings({ user, onUpdate }) {
                   value={bankForm.account_holder_name}
                   onChange={(e) => setBankForm({ ...bankForm, account_holder_name: e.target.value })}
                   placeholder="الاسم الكامل"
-                  className="w-full px-4 py-3 border-2 border-gray-200 dark:border-gray-600 rounded-xl focus:border-emerald-500 focus:outline-none dark:bg-gray-800 dark:text-white"
+                  className="w-full px-4 py-3 border-2 border-gray-200 dark:border-gray-600 rounded-xl focus:border-brand-primary focus:outline-none dark:bg-gray-800 dark:text-white"
                 />
               </div>
 
@@ -311,7 +311,7 @@ function Settings({ user, onUpdate }) {
                   id="is_default"
                   checked={bankForm.is_default}
                   onChange={(e) => setBankForm({ ...bankForm, is_default: e.target.checked })}
-                  className="w-5 h-5 text-emerald-600 rounded focus:ring-emerald-500"
+                  className="w-5 h-5 text-brand-primary rounded focus:ring-brand-primary"
                 />
                 <label htmlFor="is_default" className="text-gray-700 dark:text-gray-300 font-medium">
                   جعله الحساب الافتراضي
@@ -323,7 +323,7 @@ function Settings({ user, onUpdate }) {
                 <button
                   onClick={editingAccount ? handleUpdateBankAccount : handleAddBankAccount}
                   disabled={loading}
-                  className="flex-1 bg-emerald-600 text-white py-3 rounded-xl font-semibold hover:bg-emerald-700 transition disabled:opacity-50"
+                  className="flex-1 bg-brand-primary text-white py-3 rounded-xl font-semibold hover:bg-brand-dark transition disabled:opacity-50"
                 >
                   {loading ? '...' : editingAccount ? 'تحديث' : 'إضافة'}
                 </button>
@@ -353,7 +353,7 @@ function Settings({ user, onUpdate }) {
                   key={account.id}
                   className={`p-4 rounded-xl border-2 ${
                     account.is_default
-                      ? 'border-emerald-500 bg-emerald-50 dark:bg-emerald-900/20'
+                      ? 'border-brand-primary bg-brand-bg dark:bg-emerald-900/20'
                       : 'border-gray-200 dark:border-gray-600 bg-gray-50 dark:bg-gray-700'
                   }`}
                 >
@@ -362,7 +362,7 @@ function Settings({ user, onUpdate }) {
                       <div className="flex items-center gap-2 mb-1">
                         <h3 className="font-bold text-gray-800 dark:text-white">{account.bank_name}</h3>
                         {account.is_default && (
-                          <span className="bg-emerald-600 text-white text-xs px-2 py-1 rounded-full">
+                          <span className="bg-brand-primary text-white text-xs px-2 py-1 rounded-full">
                             افتراضي
                           </span>
                         )}
@@ -375,7 +375,7 @@ function Settings({ user, onUpdate }) {
                       {!account.is_default && (
                         <button
                           onClick={() => handleSetDefaultAccount(account.id)}
-                          className="p-2 text-emerald-600 hover:bg-emerald-100 dark:hover:bg-emerald-900/30 rounded-lg transition"
+                          className="p-2 text-brand-primary hover:bg-brand-light/20 dark:hover:bg-emerald-900/30 rounded-lg transition"
                           title="جعله افتراضي"
                         >
                           <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">

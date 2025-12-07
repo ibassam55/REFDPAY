@@ -73,7 +73,7 @@ function CreateRafd({ user }) {
       <div className="max-w-md mx-auto">
         <button
           onClick={() => navigate('/')}
-          className="text-emerald-600 mb-6 flex items-center gap-2 hover:text-emerald-700"
+          className="text-brand-primary mb-6 flex items-center gap-2 hover:text-brand-dark"
         >
           <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
@@ -99,7 +99,7 @@ function CreateRafd({ user }) {
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="زفاف أحمد"
-                className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-emerald-500 focus:outline-none"
+                className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-brand-primary focus:outline-none"
                 data-testid="rafd-name-input"
               />
             </div>
@@ -111,7 +111,7 @@ function CreateRafd({ user }) {
                 onChange={(e) => setPurpose(e.target.value)}
                 placeholder="مساهمة في تكاليف الزفاف"
                 rows={3}
-                className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-emerald-500 focus:outline-none"
+                className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-brand-primary focus:outline-none"
                 data-testid="rafd-purpose-input"
               />
             </div>
@@ -124,7 +124,7 @@ function CreateRafd({ user }) {
                 value={targetAmount}
                 onChange={(e) => setTargetAmount(e.target.value)}
                 placeholder="10000.00"
-                className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-emerald-500 focus:outline-none text-2xl"
+                className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-brand-primary focus:outline-none text-2xl"
                 data-testid="rafd-target-input"
               />
             </div>
@@ -137,7 +137,7 @@ function CreateRafd({ user }) {
               <button
                 type="button"
                 onClick={() => setShowIconPicker(!showIconPicker)}
-                className="w-full px-4 py-3 border-2 border-gray-200 dark:border-gray-600 rounded-xl hover:border-emerald-500 transition flex items-center justify-between dark:bg-gray-700 dark:text-white"
+                className="w-full px-4 py-3 border-2 border-gray-200 dark:border-gray-600 rounded-xl hover:border-brand-primary transition flex items-center justify-between dark:bg-gray-700 dark:text-white"
               >
                 <span className="text-gray-600 dark:text-gray-400">
                   {selectedIcon ? `تم اختيار: ${selectedIcon}` : 'اضغط لاختيار أيقونة'}
@@ -168,7 +168,7 @@ function CreateRafd({ user }) {
                 value={endDate}
                 onChange={(e) => setEndDate(e.target.value)}
                 min={new Date().toISOString().split('T')[0]}
-                className="w-full px-4 py-3 border-2 border-gray-200 dark:border-gray-600 rounded-xl focus:border-emerald-500 focus:outline-none dark:bg-gray-700 dark:text-white"
+                className="w-full px-4 py-3 border-2 border-gray-200 dark:border-gray-600 rounded-xl focus:border-brand-primary focus:outline-none dark:bg-gray-700 dark:text-white"
                 data-testid="rafd-end-date-input"
                 required
               />
@@ -181,7 +181,7 @@ function CreateRafd({ user }) {
                   type="checkbox"
                   checked={hideContributors}
                   onChange={(e) => setHideContributors(e.target.checked)}
-                  className="w-5 h-5 text-emerald-600 rounded focus:ring-emerald-500"
+                  className="w-5 h-5 text-brand-primary rounded focus:ring-brand-primary"
                   data-testid="hide-contributors-checkbox"
                 />
                 <span className="text-gray-700 dark:text-gray-300">{t('hide_contributors')}</span>
@@ -191,7 +191,7 @@ function CreateRafd({ user }) {
             <button
               type="submit"
               disabled={loading}
-              className="w-full bg-emerald-600 text-white py-4 rounded-xl font-semibold text-lg hover:bg-emerald-700 transition disabled:opacity-50"
+              className="w-full bg-brand-primary text-white py-4 rounded-xl font-semibold text-lg hover:bg-brand-dark transition disabled:opacity-50"
               data-testid="create-rafd-button"
             >
               {loading ? '...' : t('create')}

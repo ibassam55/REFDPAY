@@ -30,7 +30,7 @@ function MyRafds({ user }) {
       <div className="max-w-4xl mx-auto">
         <button
           onClick={() => navigate('/')}
-          className="text-emerald-600 mb-6 flex items-center gap-2 hover:text-emerald-700"
+          className="text-brand-primary mb-6 flex items-center gap-2 hover:text-brand-dark"
         >
           <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
@@ -42,7 +42,7 @@ function MyRafds({ user }) {
           <h1 className="text-3xl font-bold text-gray-800">{t('my_rafds')}</h1>
           <Link
             to="/create-rafd"
-            className="bg-emerald-600 text-white px-6 py-3 rounded-xl font-semibold hover:bg-emerald-700 transition"
+            className="bg-brand-primary text-white px-6 py-3 rounded-xl font-semibold hover:bg-brand-dark transition"
             data-testid="create-new-rafd-button"
           >
             + {t('create')}
@@ -51,7 +51,7 @@ function MyRafds({ user }) {
 
         {loading ? (
           <div className="flex justify-center py-12">
-            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-emerald-600"></div>
+            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-brand-primary"></div>
           </div>
         ) : rafds.length === 0 ? (
           <div className="bg-white rounded-2xl shadow-md p-12 text-center">
@@ -64,7 +64,7 @@ function MyRafds({ user }) {
             <p className="text-gray-500 mb-6">ابدأ بإنشاء رفدتك الأولى</p>
             <Link
               to="/create-rafd"
-              className="inline-block bg-emerald-600 text-white px-8 py-3 rounded-xl font-semibold hover:bg-emerald-700 transition"
+              className="inline-block bg-brand-primary text-white px-8 py-3 rounded-xl font-semibold hover:bg-brand-dark transition"
             >
               {t('create_rafd')}
             </Link>
@@ -83,8 +83,8 @@ function MyRafds({ user }) {
                   <div className="flex items-start justify-between mb-4">
                     <div className="flex items-start gap-3 flex-1">
                       {rafd.icon && (
-                        <div className="w-10 h-10 bg-emerald-100 dark:bg-emerald-900/30 rounded-lg flex items-center justify-center flex-shrink-0">
-                          <RafdIcon iconName={rafd.icon} className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
+                        <div className="w-10 h-10 bg-brand-light/20 dark:bg-emerald-900/30 rounded-lg flex items-center justify-center flex-shrink-0">
+                          <RafdIcon iconName={rafd.icon} className="w-5 h-5 text-brand-primary dark:text-brand-light" />
                         </div>
                       )}
                       <div className="flex-1">
@@ -104,7 +104,7 @@ function MyRafds({ user }) {
                   <div className="mb-3">
                     <div className="w-full bg-gray-200 rounded-full h-3 overflow-hidden">
                       <div
-                        className="bg-gradient-to-r from-emerald-500 to-teal-500 h-3 rounded-full transition-all"
+                        className="bg-gradient-to-r from-brand-primary to-brand-light/100 h-3 rounded-full transition-all"
                         style={{ width: `${Math.min(progress, 100)}%` }}
                       ></div>
                     </div>
@@ -112,7 +112,7 @@ function MyRafds({ user }) {
 
                   <div className="flex justify-between items-center">
                     <div>
-                      <span className="text-2xl font-bold text-emerald-600">{rafd.current_amount.toFixed(2)}</span>
+                      <span className="text-2xl font-bold text-brand-primary">{rafd.current_amount.toFixed(2)}</span>
                       <span className="text-gray-600 text-sm"> / {rafd.target_amount.toFixed(2)} {t('sar')}</span>
                     </div>
                     <span className="text-sm font-semibold text-gray-700">{progress.toFixed(0)}%</span>
