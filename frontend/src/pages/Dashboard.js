@@ -113,7 +113,7 @@ function Dashboard({ user, onLogout }) {
             <div className="grid grid-cols-2 gap-3 mt-4">
               <button
                 onClick={() => setShowTopUp(true)}
-                className="bg-white text-emerald-600 dark:bg-gray-700 dark:text-emerald-400 px-4 py-3 rounded-xl font-semibold hover:bg-emerald-50 dark:hover:bg-gray-600 transition flex items-center justify-center gap-2"
+                className="bg-white text-brand-primary dark:bg-brand-dark/70 dark:text-brand-light px-4 py-3 rounded-xl font-semibold hover:bg-brand-light/10 dark:hover:bg-brand-dark transition flex items-center justify-center gap-2 border border-brand-light/20"
                 data-testid="top-up-button"
               >
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -123,7 +123,7 @@ function Dashboard({ user, onLogout }) {
               </button>
               <Link
                 to="/withdraw"
-                className="bg-white text-rose-600 dark:bg-gray-700 dark:text-rose-400 px-4 py-3 rounded-xl font-semibold hover:bg-rose-50 dark:hover:bg-gray-600 transition flex items-center justify-center gap-2"
+                className="bg-white text-brand-accent dark:bg-brand-dark/70 dark:text-brand-accent px-4 py-3 rounded-xl font-semibold hover:bg-brand-accent/10 dark:hover:bg-brand-dark transition flex items-center justify-center gap-2 border border-brand-accent/30"
                 data-testid="withdraw-button"
               >
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
