@@ -86,14 +86,14 @@ function AuthPage({ onLogin }) {
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                   placeholder="05xxxxxxxx"
-                  className="w-full px-4 py-3 border-2 border-gray-200 dark:border-gray-600 dark:bg-gray-700 dark:text-white rounded-xl focus:border-emerald-500 dark:focus:border-emerald-400 focus:outline-none transition"
+                  className="w-full px-4 py-3 border-2 border-brand-light/30 dark:border-brand-light/20 dark:bg-brand-dark/70 dark:text-white rounded-xl focus:border-brand-primary dark:focus:border-brand-light focus:outline-none transition"
                   data-testid="phone-input"
                 />
               </div>
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full bg-emerald-600 text-white py-3 rounded-xl font-semibold hover:bg-emerald-700 transition disabled:opacity-50"
+                className="w-full bg-brand-primary text-white py-3 rounded-xl font-semibold hover:bg-brand-primary-hover transition disabled:opacity-50 shadow-lg shadow-brand-primary/30"
                 data-testid="send-otp-button"
               >
                 {loading ? '...' : t('send_code')}
@@ -104,7 +104,7 @@ function AuthPage({ onLogin }) {
               <button
                 type="button"
                 onClick={() => setStep('phone')}
-                className="text-emerald-600 mb-4 hover:text-emerald-700"
+                className="text-brand-primary dark:text-brand-light mb-4 hover:text-brand-primary-hover dark:hover:text-brand-light-hover"
               >
                 ← {t('back')}
               </button>
