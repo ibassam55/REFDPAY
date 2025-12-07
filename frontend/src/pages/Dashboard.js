@@ -63,14 +63,14 @@ function Dashboard({ user, onLogout }) {
   };
 
   return (
-    <div className="min-h-screen pb-20 bg-gradient-to-br from-emerald-50 to-teal-50 dark:from-gray-900 dark:to-gray-800">
+    <div className="min-h-screen pb-20 bg-gradient-to-br from-brand-bg to-brand-light/20 dark:from-brand-dark dark:to-gray-900">
       {/* Header */}
-      <div className="bg-gradient-to-r from-emerald-600 to-teal-600 dark:from-emerald-700 dark:to-teal-700 text-white p-6 rounded-b-3xl shadow-lg">
+      <div className="bg-gradient-to-r from-brand-primary to-brand-primary-light dark:from-brand-dark dark:to-brand-primary text-white p-6 rounded-b-3xl shadow-lg">
         <div className="max-w-6xl mx-auto">
           <div className="flex justify-between items-center mb-6">
             <div>
               <h1 className="text-2xl font-bold">{t('welcome')}, {user.name}</h1>
-              <p className="text-emerald-100 dark:text-emerald-200">{user.phone}</p>
+              <p className="text-brand-light/90 dark:text-brand-light">{user.phone}</p>
             </div>
             <div className="flex items-center gap-2">
               <ThemeLanguageToggle />
