@@ -89,7 +89,7 @@ function IconPicker({ selectedIcon, onSelectIcon, className = '' }) {
           placeholder="ابحث عن أيقونة..."
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
-          className="w-full px-3 py-2 border-2 border-gray-200 dark:border-gray-600 rounded-lg focus:border-emerald-500 focus:outline-none dark:bg-gray-700 dark:text-white"
+          className="w-full px-3 py-2 border-2 border-gray-200 dark:border-gray-600 rounded-lg focus:border-brand-primary focus:outline-none dark:bg-gray-700 dark:text-white"
         />
       </div>
 
@@ -102,7 +102,7 @@ function IconPicker({ selectedIcon, onSelectIcon, className = '' }) {
               onClick={() => setActiveCategory(category)}
               className={`px-3 py-1.5 rounded-lg text-sm font-medium transition ${
                 activeCategory === category
-                  ? 'bg-emerald-600 text-white'
+                  ? 'bg-brand-primary text-white'
                   : 'bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600'
               }`}
             >
@@ -114,11 +114,11 @@ function IconPicker({ selectedIcon, onSelectIcon, className = '' }) {
 
       {/* الأيقونة المختارة حالياً */}
       {selectedIcon && (
-        <div className="mb-4 p-3 bg-emerald-50 dark:bg-emerald-900/20 border-2 border-emerald-200 dark:border-emerald-700 rounded-lg flex items-center gap-3">
-          <div className="w-10 h-10 bg-emerald-100 dark:bg-emerald-800 rounded-lg flex items-center justify-center">
+        <div className="mb-4 p-3 bg-brand-bg dark:bg-emerald-900/20 border-2 border-emerald-200 dark:border-brand-dark rounded-lg flex items-center gap-3">
+          <div className="w-10 h-10 bg-brand-light/20 dark:bg-emerald-800 rounded-lg flex items-center justify-center">
             {(() => {
               const IconComponent = getIconComponent(selectedIcon);
-              return <IconComponent className="w-6 h-6 text-emerald-600 dark:text-emerald-400" />;
+              return <IconComponent className="w-6 h-6 text-brand-primary dark:text-brand-light" />;
             })()}
           </div>
           <span className="text-sm font-medium text-gray-700 dark:text-gray-300">
@@ -139,7 +139,7 @@ function IconPicker({ selectedIcon, onSelectIcon, className = '' }) {
               onClick={() => onSelectIcon(iconName)}
               className={`w-12 h-12 rounded-lg flex items-center justify-center transition-all hover:scale-110 ${
                 isSelected
-                  ? 'bg-emerald-600 text-white ring-2 ring-emerald-500 ring-offset-2'
+                  ? 'bg-brand-primary text-white ring-2 ring-brand-primary ring-offset-2'
                   : 'bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600'
               }`}
               title={iconName}
