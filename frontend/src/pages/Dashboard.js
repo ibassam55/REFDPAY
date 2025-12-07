@@ -103,7 +103,7 @@ function Dashboard({ user, onLogout }) {
 
           {/* Balance Card */}
           <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-6 dark:bg-gray-800/50">
-            <p className="text-emerald-100 dark:text-emerald-200 mb-3">{t('my_balance')}</p>
+            <p className="text-brand-light/20 dark:text-emerald-200 mb-3">{t('my_balance')}</p>
             <div className="mb-4">
               <span className="text-5xl font-bold" data-testid="balance-amount">{balance.toFixed(2)}</span>
               <span className="text-2xl ml-2">{t('sar')}</span>
@@ -145,14 +145,14 @@ function Dashboard({ user, onLogout }) {
             data-testid="managed-balance-card"
           >
             <div className="flex items-center gap-3 mb-2">
-              <div className="w-10 h-10 bg-emerald-100 rounded-full flex items-center justify-center group-hover:scale-110 transition">
-                <svg className="w-5 h-5 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <div className="w-10 h-10 bg-brand-light/20 rounded-full flex items-center justify-center group-hover:scale-110 transition">
+                <svg className="w-5 h-5 text-brand-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                 </svg>
               </div>
               <span className="text-sm text-gray-600">رصيد الرفدات المدارة</span>
             </div>
-            <p className="text-2xl font-bold text-emerald-600" data-testid="managed-balance">{stats.managed_balance.toFixed(2)} {t('sar')}</p>
+            <p className="text-2xl font-bold text-brand-primary" data-testid="managed-balance">{stats.managed_balance.toFixed(2)} {t('sar')}</p>
           </Link>
 
           <Link
@@ -213,8 +213,8 @@ function Dashboard({ user, onLogout }) {
             className="bg-white rounded-2xl p-6 shadow-md hover:shadow-lg transition text-center"
             data-testid="send-money-button"
           >
-            <div className="w-12 h-12 bg-emerald-100 rounded-full flex items-center justify-center mx-auto mb-3">
-              <svg className="w-6 h-6 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <div className="w-12 h-12 bg-brand-light/20 rounded-full flex items-center justify-center mx-auto mb-3">
+              <svg className="w-6 h-6 text-brand-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
               </svg>
             </div>
@@ -349,7 +349,7 @@ function Dashboard({ user, onLogout }) {
                 value={topUpAmount}
                 onChange={(e) => setTopUpAmount(e.target.value)}
                 placeholder="0.00"
-                className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-emerald-500 focus:outline-none text-2xl"
+                className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-brand-bg0 focus:outline-none text-2xl"
               />
             </div>
 
@@ -363,7 +363,7 @@ function Dashboard({ user, onLogout }) {
               <button
                 onClick={handleTopUp}
                 disabled={loading}
-                className="flex-1 py-3 bg-emerald-600 text-white rounded-xl font-semibold hover:bg-emerald-700 transition disabled:opacity-50"
+                className="flex-1 py-3 bg-brand-primary text-white rounded-xl font-semibold hover:bg-brand-dark transition disabled:opacity-50"
                 data-testid="confirm-top-up-button"
               >
                 {loading ? '...' : t('confirm')}
