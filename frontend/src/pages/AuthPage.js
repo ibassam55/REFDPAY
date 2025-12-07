@@ -118,7 +118,7 @@ function AuthPage({ onLogin }) {
               )}
 
               <div className="mb-4">
-                <label className="block text-gray-700 font-medium mb-2">
+                <label className="block text-gray-700 dark:text-gray-300 font-medium mb-2">
                   {t('enter_code')}
                 </label>
                 <input
@@ -127,13 +127,13 @@ function AuthPage({ onLogin }) {
                   onChange={(e) => setCode(e.target.value.replace(/\D/g, '').slice(0, 6))}
                   placeholder="123456"
                   maxLength={6}
-                  className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-emerald-500 focus:outline-none transition text-center text-2xl tracking-widest"
+                  className="w-full px-4 py-3 border-2 border-brand-light/30 dark:border-brand-light/20 dark:bg-brand-dark/70 dark:text-white rounded-xl focus:border-brand-primary dark:focus:border-brand-light focus:outline-none transition text-center text-2xl tracking-widest"
                   data-testid="otp-input"
                 />
               </div>
 
               <div className="mb-6">
-                <label className="block text-gray-700 font-medium mb-2">
+                <label className="block text-gray-700 dark:text-gray-300 font-medium mb-2">
                   {t('name')} (للمستخدمين الجدد)
                 </label>
                 <input
@@ -141,7 +141,7 @@ function AuthPage({ onLogin }) {
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder={t('enter_name')}
-                  className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-emerald-500 focus:outline-none transition"
+                  className="w-full px-4 py-3 border-2 border-brand-light/30 dark:border-brand-light/20 dark:bg-brand-dark/70 dark:text-white rounded-xl focus:border-brand-primary dark:focus:border-brand-light focus:outline-none transition"
                   data-testid="name-input"
                 />
               </div>
@@ -149,7 +149,7 @@ function AuthPage({ onLogin }) {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full bg-emerald-600 text-white py-3 rounded-xl font-semibold hover:bg-emerald-700 transition disabled:opacity-50"
+                className="w-full bg-brand-primary text-white py-3 rounded-xl font-semibold hover:bg-brand-primary-hover transition disabled:opacity-50 shadow-lg shadow-brand-primary/30"
                 data-testid="verify-button"
               >
                 {loading ? '...' : t('verify')}
